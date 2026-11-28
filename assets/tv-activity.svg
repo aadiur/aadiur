@@ -67,22 +67,22 @@
   <line x1="110" y1="340.0" x2="590" y2="340.0" stroke="#1a5c32" stroke-width="0.5" stroke-dasharray="3,4" opacity="0.6"/>
   <text x="104" y="343.0" font-family="'Courier New', Courier, monospace" font-size="7" fill="#2d8a4e" text-anchor="end">0</text>
   <line x1="110" y1="294.0" x2="590" y2="294.0" stroke="#1a5c32" stroke-width="0.5" stroke-dasharray="3,4" opacity="0.6"/>
-  <text x="104" y="297.0" font-family="'Courier New', Courier, monospace" font-size="7" fill="#2d8a4e" text-anchor="end">6</text>
+  <text x="104" y="297.0" font-family="'Courier New', Courier, monospace" font-size="7" fill="#2d8a4e" text-anchor="end">29</text>
   <line x1="110" y1="248.0" x2="590" y2="248.0" stroke="#1a5c32" stroke-width="0.5" stroke-dasharray="3,4" opacity="0.6"/>
-  <text x="104" y="251.0" font-family="'Courier New', Courier, monospace" font-size="7" fill="#2d8a4e" text-anchor="end">11</text>
+  <text x="104" y="251.0" font-family="'Courier New', Courier, monospace" font-size="7" fill="#2d8a4e" text-anchor="end">58</text>
   <line x1="110" y1="202.0" x2="590" y2="202.0" stroke="#1a5c32" stroke-width="0.5" stroke-dasharray="3,4" opacity="0.6"/>
-  <text x="104" y="205.0" font-family="'Courier New', Courier, monospace" font-size="7" fill="#2d8a4e" text-anchor="end">17</text>
+  <text x="104" y="205.0" font-family="'Courier New', Courier, monospace" font-size="7" fill="#2d8a4e" text-anchor="end">88</text>
   <line x1="110" y1="156.0" x2="590" y2="156.0" stroke="#1a5c32" stroke-width="0.5" stroke-dasharray="3,4" opacity="0.6"/>
-  <text x="104" y="159.0" font-family="'Courier New', Courier, monospace" font-size="7" fill="#2d8a4e" text-anchor="end">22</text>
+  <text x="104" y="159.0" font-family="'Courier New', Courier, monospace" font-size="7" fill="#2d8a4e" text-anchor="end">117</text>
   <line x1="110" y1="110.0" x2="590" y2="110.0" stroke="#1a5c32" stroke-width="0.5" stroke-dasharray="3,4" opacity="0.6"/>
-  <text x="104" y="113.0" font-family="'Courier New', Courier, monospace" font-size="7" fill="#2d8a4e" text-anchor="end">28</text>
+  <text x="104" y="113.0" font-family="'Courier New', Courier, monospace" font-size="7" fill="#2d8a4e" text-anchor="end">146</text>
 
   <!-- Filled area under the line -->
-  <path d="M 110.0,340 L 110.0,257.86 L 119.41,298.93 L 128.82,241.43 L 138.24,257.86 L 147.65,266.07 L 157.06,298.93 L 166.47,323.57 L 175.88,340.0 L 185.29,257.86 L 194.71,340.0 L 204.12,340.0 L 213.53,340.0 L 222.94,331.79 L 232.35,323.57 L 241.76,340.0 L 251.18,331.79 L 260.59,274.29 L 270.0,323.57 L 279.41,257.86 L 288.82,307.14 L 298.24,340.0 L 307.65,315.36 L 317.06,241.43 L 326.47,257.86 L 335.88,266.07 L 345.29,290.71 L 354.71,266.07 L 364.12,216.79 L 373.53,266.07 L 382.94,266.07 L 392.35,175.71 L 401.76,241.43 L 411.18,167.5 L 420.59,159.29 L 430.0,175.71 L 439.41,225.0 L 448.82,110.0 L 458.24,200.36 L 467.65,126.43 L 477.06,208.57 L 486.47,151.07 L 495.88,134.64 L 505.29,175.71 L 514.71,208.57 L 524.12,225.0 L 533.53,183.93 L 542.94,175.71 L 552.35,241.43 L 561.76,208.57 L 571.18,249.64 L 580.59,183.93 L 590.0,225.0 L 590.0,340 Z" fill="url(#area-fill)" clip-path="url(#chart-clip)" opacity="0.8"/>
+  <path d="M 110.0,340 L 110.0,340.0 L 119.23,340.0 L 128.46,340.0 L 137.69,340.0 L 146.92,340.0 L 156.15,340.0 L 165.38,340.0 L 174.62,340.0 L 183.85,340.0 L 193.08,340.0 L 202.31,340.0 L 211.54,340.0 L 220.77,340.0 L 230.0,340.0 L 239.23,340.0 L 248.46,340.0 L 257.69,340.0 L 266.92,340.0 L 276.15,340.0 L 285.38,340.0 L 294.62,340.0 L 303.85,340.0 L 313.08,340.0 L 322.31,340.0 L 331.54,340.0 L 340.77,340.0 L 350.0,340.0 L 359.23,340.0 L 368.46,340.0 L 377.69,340.0 L 386.92,340.0 L 396.15,110.0 L 405.38,308.49 L 414.62,256.51 L 423.85,319.52 L 433.08,275.41 L 442.31,336.85 L 451.54,340.0 L 460.77,340.0 L 470.0,336.85 L 479.23,321.1 L 488.46,330.55 L 497.69,306.92 L 506.92,295.89 L 516.15,299.04 L 525.38,316.37 L 534.62,340.0 L 543.85,340.0 L 553.08,335.27 L 562.31,340.0 L 571.54,330.55 L 580.77,278.56 L 590.0,321.1 L 590.0,340 Z" fill="url(#area-fill)" clip-path="url(#chart-clip)" opacity="0.8"/>
 
   <!-- Main line (glow halo) -->
   <polyline
-    points="110.0,257.86 119.41,298.93 128.82,241.43 138.24,257.86 147.65,266.07 157.06,298.93 166.47,323.57 175.88,340.0 185.29,257.86 194.71,340.0 204.12,340.0 213.53,340.0 222.94,331.79 232.35,323.57 241.76,340.0 251.18,331.79 260.59,274.29 270.0,323.57 279.41,257.86 288.82,307.14 298.24,340.0 307.65,315.36 317.06,241.43 326.47,257.86 335.88,266.07 345.29,290.71 354.71,266.07 364.12,216.79 373.53,266.07 382.94,266.07 392.35,175.71 401.76,241.43 411.18,167.5 420.59,159.29 430.0,175.71 439.41,225.0 448.82,110.0 458.24,200.36 467.65,126.43 477.06,208.57 486.47,151.07 495.88,134.64 505.29,175.71 514.71,208.57 524.12,225.0 533.53,183.93 542.94,175.71 552.35,241.43 561.76,208.57 571.18,249.64 580.59,183.93 590.0,225.0"
+    points="110.0,340.0 119.23,340.0 128.46,340.0 137.69,340.0 146.92,340.0 156.15,340.0 165.38,340.0 174.62,340.0 183.85,340.0 193.08,340.0 202.31,340.0 211.54,340.0 220.77,340.0 230.0,340.0 239.23,340.0 248.46,340.0 257.69,340.0 266.92,340.0 276.15,340.0 285.38,340.0 294.62,340.0 303.85,340.0 313.08,340.0 322.31,340.0 331.54,340.0 340.77,340.0 350.0,340.0 359.23,340.0 368.46,340.0 377.69,340.0 386.92,340.0 396.15,110.0 405.38,308.49 414.62,256.51 423.85,319.52 433.08,275.41 442.31,336.85 451.54,340.0 460.77,340.0 470.0,336.85 479.23,321.1 488.46,330.55 497.69,306.92 506.92,295.89 516.15,299.04 525.38,316.37 534.62,340.0 543.85,340.0 553.08,335.27 562.31,340.0 571.54,330.55 580.77,278.56 590.0,321.1"
     fill="none"
     stroke="#00ff41"
     stroke-width="4"
@@ -94,7 +94,7 @@
 
   <!-- Main line (crisp top) -->
   <polyline
-    points="110.0,257.86 119.41,298.93 128.82,241.43 138.24,257.86 147.65,266.07 157.06,298.93 166.47,323.57 175.88,340.0 185.29,257.86 194.71,340.0 204.12,340.0 213.53,340.0 222.94,331.79 232.35,323.57 241.76,340.0 251.18,331.79 260.59,274.29 270.0,323.57 279.41,257.86 288.82,307.14 298.24,340.0 307.65,315.36 317.06,241.43 326.47,257.86 335.88,266.07 345.29,290.71 354.71,266.07 364.12,216.79 373.53,266.07 382.94,266.07 392.35,175.71 401.76,241.43 411.18,167.5 420.59,159.29 430.0,175.71 439.41,225.0 448.82,110.0 458.24,200.36 467.65,126.43 477.06,208.57 486.47,151.07 495.88,134.64 505.29,175.71 514.71,208.57 524.12,225.0 533.53,183.93 542.94,175.71 552.35,241.43 561.76,208.57 571.18,249.64 580.59,183.93 590.0,225.0"
+    points="110.0,340.0 119.23,340.0 128.46,340.0 137.69,340.0 146.92,340.0 156.15,340.0 165.38,340.0 174.62,340.0 183.85,340.0 193.08,340.0 202.31,340.0 211.54,340.0 220.77,340.0 230.0,340.0 239.23,340.0 248.46,340.0 257.69,340.0 266.92,340.0 276.15,340.0 285.38,340.0 294.62,340.0 303.85,340.0 313.08,340.0 322.31,340.0 331.54,340.0 340.77,340.0 350.0,340.0 359.23,340.0 368.46,340.0 377.69,340.0 386.92,340.0 396.15,110.0 405.38,308.49 414.62,256.51 423.85,319.52 433.08,275.41 442.31,336.85 451.54,340.0 460.77,340.0 470.0,336.85 479.23,321.1 488.46,330.55 497.69,306.92 506.92,295.89 516.15,299.04 525.38,316.37 534.62,340.0 543.85,340.0 553.08,335.27 562.31,340.0 571.54,330.55 580.77,278.56 590.0,321.1"
     fill="none"
     stroke="#00ff41"
     stroke-width="1.8"
@@ -103,12 +103,12 @@
     clip-path="url(#chart-clip)"/>
 
   <!-- Peak dots + labels -->
-  <circle cx="448.8" cy="110.0" r="3" fill="#00ff41" opacity="0.9" filter="url(#crt-glow)"/>
-  <text x="448.8" y="126.0" font-family="'Courier New', Courier, monospace" font-size="7" fill="#00ff41" text-anchor="middle" opacity="0.9">28</text>
-  <circle cx="495.9" cy="134.6" r="3" fill="#00ff41" opacity="0.9" filter="url(#crt-glow)"/>
-  <text x="495.9" y="126.6" font-family="'Courier New', Courier, monospace" font-size="7" fill="#00ff41" text-anchor="middle" opacity="0.9">25</text>
-  <circle cx="411.2" cy="167.5" r="3" fill="#00ff41" opacity="0.9" filter="url(#crt-glow)"/>
-  <text x="411.2" y="159.5" font-family="'Courier New', Courier, monospace" font-size="7" fill="#00ff41" text-anchor="middle" opacity="0.9">21</text>
+  <circle cx="396.2" cy="110.0" r="3" fill="#00ff41" opacity="0.9" filter="url(#crt-glow)"/>
+  <text x="396.2" y="126.0" font-family="'Courier New', Courier, monospace" font-size="7" fill="#00ff41" text-anchor="middle" opacity="0.9">146</text>
+  <circle cx="433.1" cy="275.4" r="3" fill="#00ff41" opacity="0.9" filter="url(#crt-glow)"/>
+  <text x="433.1" y="267.4" font-family="'Courier New', Courier, monospace" font-size="7" fill="#00ff41" text-anchor="middle" opacity="0.9">41</text>
+  <circle cx="580.8" cy="278.6" r="3" fill="#00ff41" opacity="0.9" filter="url(#crt-glow)"/>
+  <text x="580.8" y="270.6" font-family="'Courier New', Courier, monospace" font-size="7" fill="#00ff41" text-anchor="middle" opacity="0.9">39</text>
   </g>
 
   <!-- ═══ X-axis baseline ═══ -->
@@ -118,23 +118,23 @@
 
   <!-- ═══ X-axis date labels ═══ -->
   <text x="110.0" y="356" font-family="'Courier New', Courier, monospace" font-size="7" fill="#2d8a4e" text-anchor="middle">2025-11</text>
-  <text x="175.9" y="356" font-family="'Courier New', Courier, monospace" font-size="7" fill="#2d8a4e" text-anchor="middle">2026-01</text>
-  <text x="241.8" y="356" font-family="'Courier New', Courier, monospace" font-size="7" fill="#2d8a4e" text-anchor="middle">2026-03</text>
-  <text x="307.6" y="356" font-family="'Courier New', Courier, monospace" font-size="7" fill="#2d8a4e" text-anchor="middle">2026-04</text>
-  <text x="373.5" y="356" font-family="'Courier New', Courier, monospace" font-size="7" fill="#2d8a4e" text-anchor="middle">2026-06</text>
-  <text x="439.4" y="356" font-family="'Courier New', Courier, monospace" font-size="7" fill="#2d8a4e" text-anchor="middle">2026-08</text>
-  <text x="505.3" y="356" font-family="'Courier New', Courier, monospace" font-size="7" fill="#2d8a4e" text-anchor="middle">2026-09</text>
-  <text x="571.2" y="356" font-family="'Courier New', Courier, monospace" font-size="7" fill="#2d8a4e" text-anchor="middle">2026-11</text>
+  <text x="174.6" y="356" font-family="'Courier New', Courier, monospace" font-size="7" fill="#2d8a4e" text-anchor="middle">2026-01</text>
+  <text x="239.2" y="356" font-family="'Courier New', Courier, monospace" font-size="7" fill="#2d8a4e" text-anchor="middle">2026-03</text>
+  <text x="303.8" y="356" font-family="'Courier New', Courier, monospace" font-size="7" fill="#2d8a4e" text-anchor="middle">2026-04</text>
+  <text x="368.5" y="356" font-family="'Courier New', Courier, monospace" font-size="7" fill="#2d8a4e" text-anchor="middle">2026-06</text>
+  <text x="433.1" y="356" font-family="'Courier New', Courier, monospace" font-size="7" fill="#2d8a4e" text-anchor="middle">2026-07</text>
+  <text x="497.7" y="356" font-family="'Courier New', Courier, monospace" font-size="7" fill="#2d8a4e" text-anchor="middle">2026-09</text>
+  <text x="562.3" y="356" font-family="'Courier New', Courier, monospace" font-size="7" fill="#2d8a4e" text-anchor="middle">2026-11</text>
 
   <!-- ═══ Stats row ═══ -->
   <line x1="88" y1="358" x2="615" y2="358" stroke="#2d8a4e" stroke-width="0.5" opacity="0.4"/>
 
   <text x="88"  y="375" font-family="'Courier New', Courier, monospace" font-size="9" fill="#2d8a4e">LAST 52 WEEKS</text>
-  <text x="220" y="375" font-family="'Courier New', Courier, monospace" font-size="9" fill="#39a860">578 contributions</text>
-  <text x="430" y="375" font-family="'Courier New', Courier, monospace" font-size="9" fill="#2d8a4e">AVG 11/week</text>
+  <text x="220" y="375" font-family="'Courier New', Courier, monospace" font-size="9" fill="#39a860">445 contributions</text>
+  <text x="430" y="375" font-family="'Courier New', Courier, monospace" font-size="9" fill="#2d8a4e">AVG 8/week</text>
 
   <!-- Generated timestamp (small) -->
-  <text x="88" y="390" font-family="'Courier New', Courier, monospace" font-size="7" fill="#1a5c32" opacity="0.7">updated 2026-11-28 18:47 UTC</text>
+  <text x="88" y="390" font-family="'Courier New', Courier, monospace" font-size="7" fill="#1a5c32" opacity="0.7">updated 2026-11-28 18:48 UTC</text>
 
   <!-- ═══ Bottom bar on screen ═══ -->
   <rect x="72" y="410" width="566" height="28" fill="rgba(0,20,0,0.7)"/>
