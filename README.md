@@ -1,168 +1,131 @@
-[README (14).md](https://github.com/user-attachments/files/30575644/README.14.md)
-
+[README.md](https://github.com/user-attachments/files/35552835/README.md)
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f0524,50:2d1b69,100:6d28d9&height=180&section=header&text=Aadi%20UR&fontSize=55&fontColor=e9d5ff&animation=fadeIn&fontAlignY=40" width="100%"/>
-
-<img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=600&size=22&duration=3000&pause=800&color=A78BFA&center=true&vCenter=true&width=650&lines=Computer+Science+Undergraduate;Aspiring+Software+Engineer;DSA+%26+Problem+Solving;Exploring+AI%2FML" />
+<img src="assets/retro-tv.svg" width="100%" alt="Aadi UR retro CRT television profile banner"/>
 
 <br/>
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-Visit-2d1b69?style=for-the-badge&logo=vercel&logoColor=white)](https://aadiur.github.io)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-2d1b69?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/aadi-ur-7441363b4/)
-[![Email](https://img.shields.io/badge/Email-Message%20Me-2d1b69?style=for-the-badge&logo=gmail&logoColor=white)](mailto:Aadiur710@gmail.com)
-[![GitHub](https://img.shields.io/badge/GitHub-Follow-2d1b69?style=for-the-badge&logo=github&logoColor=white)](https://github.com/aadiur)
+<a href="https://github.com/aadiur"><img src="https://img.shields.io/badge/GitHub-aadiur-72f5a2?style=for-the-badge&logo=github&logoColor=07130c&labelColor=332318" /></a>
+<a href="https://www.linkedin.com/in/aadi-ur-7441363b4/"><img src="https://img.shields.io/badge/LinkedIn-Connect-72f5a2?style=for-the-badge&logo=linkedin&logoColor=07130c&labelColor=332318" /></a>
+<a href="https://leetcode.com/u/Aadi_UR/"><img src="https://img.shields.io/badge/LeetCode-Aadi__UR-72f5a2?style=for-the-badge&logo=leetcode&logoColor=07130c&labelColor=332318" /></a>
+<a href="mailto:Aadiur710@gmail.com"><img src="https://img.shields.io/badge/Email-Contact-72f5a2?style=for-the-badge&logo=gmail&logoColor=07130c&labelColor=332318" /></a>
 
 <br/>
 
-![Profile Views](https://komarev.com/ghpvc/?username=aadiur&label=PROFILE+VIEWS&color=6d28d9&style=for-the-badge)
-[![Followers](https://img.shields.io/github/followers/aadiur?label=FOLLOWERS&style=for-the-badge&color=6d28d9&labelColor=1f2937)](https://github.com/aadiur?tab=followers)
-[![Stars](https://img.shields.io/github/stars/aadiur?label=STARS&style=for-the-badge&color=6d28d9&labelColor=1f2937)](https://github.com/aadiur?tab=repositories)
+<img src="https://komarev.com/ghpvc/?username=aadiur&label=VISITORS&color=245c3b&style=flat-square" />
+<img src="https://img.shields.io/github/followers/aadiur?label=FOLLOWERS&style=flat-square&color=245c3b" />
+<img src="https://img.shields.io/github/stars/aadiur?affiliations=OWNER%2CCOLLABORATOR&label=STARS&style=flat-square&color=245c3b" />
 
 </div>
 
-<br/>
+---
 
-<div align="center">
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=aadiur&theme=react-dark&hide_border=true&bg_color=0d0221&color=a78bfa&line=8b5cf6&point=e9d5ff" width="100%"/>
+## `CH 01` — NOW SHOWING
 
-<img src="https://raw.githubusercontent.com/aadiur/aadiur/output/github-contribution-grid-snake-dark.svg" width="100%"/>
-</div>
+**Aadi UR** · B.Tech Computer Science & Engineering · Amrita Vishwa Vidyapeetham, Coimbatore
 
-<br/>
+I build software projects around search, developer tooling, data structures, and applied AI. I enjoy understanding systems from the inside out — from indexing and retrieval pipelines to interpreters and algorithm visualizations.
 
-## 🪞 About Me
+- **Currently exploring:** Data Structures & Algorithms, semantic search, graph concepts, and software engineering.
+- **Interested in:** Software engineering, AI/ML, NLP, backend systems, and developer tools.
+- **Location:** Coimbatore, India.
 
-I'm **Aadi UR**, a B.Tech Computer Science student at **Amrita School of Computing, Coimbatore** (Class of 2029), based in **Coimbatore, India**, building depth in **Data Structures & Algorithms**, **backend engineering**, and **AI/ML** — fundamentals first, frameworks second.
+---
 
-**Currently:** strengthening DSA, learning system design, exploring applied AI/ML, and building backend + SQL skills.
+## `CH 02` — TV GUIDE / PROJECT DIRECTORY
 
-**Open to:** internships, open-source contributions, and student engineering collaborations.
-
-<div align="center">
-
-| 🧩 Software Engineering | 🧮 DSA | ⚙️ Backend | 🤖 AI/ML |
-|:---:|:---:|:---:|:---:|
-| Clean code, strong fundamentals | Daily problem solving, pattern-first | Node.js, SQL-driven systems | Applied, foundations-up |
-
-</div>
-
-<br/>
-
-## 🧠 Engineering Dashboard
+| Channel | Project | What’s playing |
+|:--:|---|---|
+| `01` | [Findora](https://github.com/aadiur/Findora) | Windows desktop file search using a custom B+ Tree, C# .NET 8 WPF, Python, and SQLite WAL. |
+| `02` | [DevFind](https://github.com/aadiur/DevFind) | Developer issue intelligence with Weaviate, semantic + BM25 hybrid retrieval, GitHub synchronization, and a cited RAG assistant. |
+| `03` | [SortSense](https://github.com/aadiur/SortSense) | Offline file organization using local Gemma 4 through Ollama, with validation and safe file operations. |
+| `04` | [LeetCode Visualizer](https://github.com/aadiur/LeetCode-Visualizer) | Browser-based code execution and data-structure visualization using a custom lexer, parser, and tree-walking interpreter. |
+| `05` | [FileParserProj](https://github.com/aadiur/FileParserProj) | Configurable multi-format parsing with a native C engine and Scikit-learn Isolation Forest anomaly detection. |
+| `06` | [ReviewPulse](https://github.com/aadiur/ReviewPulse) | Review-focused project; see repository for implementation details. |
 
 <div align="center">
 
-| **Languages** *(priority order)* | **Frameworks** |
-|:---:|:---:|
-| <img src="https://skillicons.dev/icons?i=cpp,python,java,js,c" width="180"/> | <img src="https://skillicons.dev/icons?i=html,css,js,nodejs" width="150"/> |
-
-| **Databases** | **Tools & Workflow** |
-|:---:|:---:|
-| <img src="https://skillicons.dev/icons?i=mysql,postgres" width="80"/> | <img src="https://skillicons.dev/icons?i=git,github,vscode" width="120"/> |
+**[Browse all repositories →](https://github.com/aadiur?tab=repositories)**
 
 </div>
 
-<br/>
+---
 
-## 🤖 AI / ML Focus
+## `CH 03` — EXPERIENCE / FIELD LOG
 
-| Domain | Status | Notes |
-|---|:---:|---|
-| Machine Learning Foundations | 🟣 Learning | Building core statistical & algorithmic intuition |
-| Deep Learning | ⚪ Planned | Queued after ML foundations |
-| Natural Language Processing | ⚪ Planned | Interest area, not yet started |
-| Applied AI Tooling | 🟣 Learning | Using AI tools inside real engineering workflows |
-| Data Engineering / SQL | 🟣 Learning | MySQL & PostgreSQL, query design |
+### Project Lead & Co-Ideator — Campus Knowledge OS
+**iDEA Club, Amrita Vishwa Vidyapeetham** · Coimbatore  
+`2026 – Present`
 
-*🟣 Actively learning &nbsp;&nbsp;|&nbsp;&nbsp; ⚪ Planned / upcoming*
+- Ideated and leading Campus Knowledge OS, an academic intelligence platform combining curriculum planning, automated notice intelligence, and question-level previous-year question paper (PYQ) discovery.
+- Project approved for implementation; driving execution planning and MVP definition.
+- Defining an architecture around hierarchical document processing, Retrieval-Augmented Generation (RAG), vector search, PostgreSQL, and automated notice ingestion.
 
-## 🧩 DSA Dashboard
+### Technical Team; Event Management & Resource Team
+**Agentblazer — Salesforce Club, Amrita** · Coimbatore  
+`2026 – Present`
 
-**🎯 Current Goal**
-> Build daily consistency in problem solving and strengthen core pattern recognition — arrays, strings, recursion, and complexity analysis first.
+- Member of the club’s technical team, with additional involvement in event management and resource coordination.
 
-**📈 Topic Progress**
+---
 
-| Topic | Progress |
+## `CH 04` — CHANNELS / TECH STACK
+
+<div align="center">
+
+| Channel | Technologies |
 |---|---|
-| Arrays & Strings | 🟪🟪🟪⬜⬜ |
-| Recursion & Backtracking | 🟪🟪⬜⬜⬜ |
-| Trees & Graphs | 🟪⬜⬜⬜⬜ |
-| Dynamic Programming | ⬜⬜⬜⬜⬜ |
-| System Design Basics | 🟪⬜⬜⬜⬜ |
-
-**🗺️ Roadmap**
-```
-Phase 1: Arrays, Strings, Math
-Phase 2: Recursion, Backtracking
-Phase 3: Trees, Graphs, Greedy
-Phase 4: Dynamic Programming
-Phase 5: System Design + Mock Interviews
-```
-
-**🏆 Contest Journey**
-> Currently practicing independently on LeetCode. Contest participation will be tracked here as I begin entering rated contests.
-
-<br/>
-
-## 💼 Experience
-
-**Software Engineering Student** — *Amrita School of Computing*
-`2025 – Present`
-
-Building core CS fundamentals through coursework and self-directed practice, with hands-on focus on backend development and applied AI/ML.
-
-- Consistent DSA practice with a pattern-first approach
-- Backend development with Node.js and SQL-driven systems
-- Practicing clean, maintainable code across C++, Python, and Java
-
-`DSA` `Backend Development` `SQL` `AI/ML Fundamentals` `Node.js`
-
-<br/>
-
-## 📜 Certifications
-
-<div align="center">
-
-[![Oracle Java Foundations](https://img.shields.io/badge/Oracle-Java%20Foundations-6d28d9?style=for-the-badge&logo=oracle&logoColor=white)](#)
-[![C++ GeeksforGeeks](https://img.shields.io/badge/GeeksforGeeks-C%2B%2B%20Course-6d28d9?style=for-the-badge&logo=geeksforgeeks&logoColor=white)](#)
-[![IBM AI Certification](https://img.shields.io/badge/IBM-AI%20Certification-6d28d9?style=for-the-badge&logo=ibm&logoColor=white)](#)
+| **Languages** | C++ · Java · Python · JavaScript · C · C# · SQL |
+| **Web & App** | HTML · CSS · React · Node.js · Streamlit · .NET 8 · WPF |
+| **AI / ML / NLP** | Scikit-learn · PyTorch · Hugging Face · Transformers · NLP · Text Classification · Gemma 4 · Ollama |
+| **Databases** | PostgreSQL · PostGIS · MySQL · SQLite · Weaviate · MongoDB · Neo4j |
+| **Tools** | Git · GitHub · VS Code · Pytest |
 
 </div>
 
-<br/>
+---
 
-## 🧑‍💻 Coding Profile
+## `CH 05` — HACKATHONS & ACHIEVEMENTS
+
+- **Adobe University Hackathon 2026** — Cleared Round 1 and advanced to Round 2; attempted a case study focused on brand visibility.
+- **MLH Hacktoberfest Hack Day — iDEA Club × Init Club** — Shortlisted after Round 1.
+- **Smart India Hackathon** — Participated in a team-based problem-solving and product development challenge.
+- **DSA Problem Solving** — Solved 250+ problems across coding platforms, including 100+ LeetCode problems with 300+ submissions.
+
+---
+
+## `CH 06` — CERTIFICATION SHELF
+
+- Oracle Java Foundations
+- IBM AI SkillsBuild
+- HackerRank Node.js (Intermediate)
+- MongoDB Certification
+- GeeksforGeeks C++ Preparation
+- Claude Certification
+
+---
+
+## `CH 07` — ACTIVITY MONITOR
 
 <div align="center">
 
-[![LeetCode](https://img.shields.io/badge/LeetCode-Aadi__UR-6d28d9?style=for-the-badge&logo=leetcode&logoColor=white)](https://leetcode.com/u/Aadi_UR/)
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=aadiur&bg_color=07130e&color=72f5a2&line=39a96b&point=c0ffd5&area=true&hide_border=true" width="100%" alt="GitHub contribution activity graph"/>
+
+<img src="https://github-readme-stats.vercel.app/api?username=aadiur&show_icons=true&hide_border=true&bg_color=07130e&title_color=72f5a2&text_color=c4d9ca&icon_color=39a96b" height="165" alt="GitHub statistics"/>
+<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=aadiur&layout=compact&hide_border=true&bg_color=07130e&title_color=72f5a2&text_color=c4d9ca" height="165" alt="Most used languages"/>
+
+<img src="https://raw.githubusercontent.com/aadiur/aadiur/output/github-contribution-grid-snake-dark.svg" width="100%" alt="Contribution snake animation"/>
 
 </div>
 
-## 📊 GitHub Analytics
+---
 
 <div align="center">
 
-<img src="https://github-stats-extended.vercel.app/api?username=aadiur&show_icons=true&theme=radical&hide_border=true&bg_color=0d0221&title_color=a78bfa&icon_color=8b5cf6&text_color=e9d5ff" />
+### `END OF TRANSMISSION`
 
-<img src="https://github-stats-extended.vercel.app/api/top-langs/?username=aadiur&layout=compact&theme=radical&hide_border=true&bg_color=0d0221&title_color=a78bfa&text_color=e9d5ff" />
+**One problem. One commit. One concept at a time.**
 
-</div>
-
-<br/>
-
-<div align="center">
-
-## 📬 Connect
-
-[![Email](https://img.shields.io/badge/Email-Aadiur710%40gmail.com-6d28d9?style=for-the-badge&logo=gmail&logoColor=white)](mailto:Aadiur710@gmail.com)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Aadi%20UR-6d28d9?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/aadi-ur-7441363b4/)
-[![GitHub](https://img.shields.io/badge/GitHub-aadiur-6d28d9?style=for-the-badge&logo=github&logoColor=white)](https://github.com/aadiur)
-
-*"Consistency compounds — one problem, one commit, one concept at a time."*
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:6d28d9,50:2d1b69,100:0f0524&height=120&section=footer" width="100%"/>
+[GitHub](https://github.com/aadiur) · [LinkedIn](https://www.linkedin.com/in/aadi-ur-7441363b4/) · [LeetCode](https://leetcode.com/u/Aadi_UR/) · [Email](mailto:Aadiur710@gmail.com)
 
 </div>
