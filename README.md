@@ -204,14 +204,6 @@
 
 <div align="center">
 
-<!-- Languages -->
-![C++](https://img.shields.io/badge/C++-Proficient-00ff41?style=flat-square&logo=c%2B%2B&logoColor=00ff41&labelColor=0d1117)
-![Python](https://img.shields.io/badge/Python-Advanced-00ff41?style=flat-square&logo=python&logoColor=00ff41&labelColor=0d1117)
-![C%23](https://img.shields.io/badge/C%23-.NET8-00ff41?style=flat-square&logo=csharp&logoColor=00ff41&labelColor=0d1117)
-![JavaScript](https://img.shields.io/badge/JavaScript-Intermediate-00ff41?style=flat-square&logo=javascript&logoColor=00ff41&labelColor=0d1117)
-![Java](https://img.shields.io/badge/Java-Intermediate-00ff41?style=flat-square&logo=openjdk&logoColor=00ff41&labelColor=0d1117)
-![C](https://img.shields.io/badge/C-Working-00ff41?style=flat-square&logo=c&logoColor=00ff41&labelColor=0d1117)
-![SQL](https://img.shields.io/badge/SQL-Working-00ff41?style=flat-square&logo=postgresql&logoColor=00ff41&labelColor=0d1117)
 
 <!-- Frameworks & AI -->
 ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=00ff41&labelColor=0d1117)
