@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="220" viewBox="0 0 800 220">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1.5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <radialGradient id="panel-bg" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#061a06"/>
+      <stop offset="100%" stop-color="#020d02"/>
+    </radialGradient>
+    <linearGradient id="wood-frame" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8B6914"/>
+      <stop offset="50%" stop-color="#7a5c10"/>
+      <stop offset="100%" stop-color="#5a420c"/>
+    </linearGradient>
+    <pattern id="scanlines" x="0" y="0" width="2" height="2" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="2" height="1" fill="rgba(0,0,0,0.12)"/>
+    </pattern>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="220" rx="16" ry="16" fill="url(#wood-frame)"/>
+  <rect x="8" y="8" width="784" height="204" rx="12" ry="12" fill="#1a1008"/>
+  <rect x="16" y="16" width="768" height="188" rx="8" ry="8" fill="url(#panel-bg)"/>
+  <rect x="16" y="16" width="768" height="188" rx="8" ry="8" fill="url(#scanlines)" opacity="0.5"/>
+  <rect x="16" y="16" width="768" height="188" rx="8" ry="8" fill="none" stroke="#00ff41" stroke-width="1" opacity="0.15"/>
+
+  <!-- CERTIFICATIONS header -->
+  <text x="36" y="46" font-family="'Courier New', Courier, monospace" font-size="13" fill="#39a860" letter-spacing="4" font-weight="bold">CERTIFICATIONS</text>
+  <line x1="36" y1="54" x2="764" y2="54" stroke="#00ff41" stroke-width="0.8" opacity="0.35"/>
+
+  <!-- Cert badges in pixel style -->
+  <!-- Row 1 -->
+  <rect x="36" y="70" width="200" height="28" rx="4" fill="rgba(0,255,65,0.08)" stroke="#2d8a4e" stroke-width="0.8"/>
+  <text x="136" y="89" font-family="'Courier New', Courier, monospace" font-size="10" fill="#00ff41" text-anchor="middle">Oracle Java Foundations</text>
+
+  <rect x="250" y="70" width="200" height="28" rx="4" fill="rgba(0,255,65,0.08)" stroke="#2d8a4e" stroke-width="0.8"/>
+  <text x="350" y="89" font-family="'Courier New', Courier, monospace" font-size="10" fill="#00ff41" text-anchor="middle">IBM AI Skills Build</text>
+
+  <rect x="464" y="70" width="200" height="28" rx="4" fill="rgba(0,255,65,0.08)" stroke="#2d8a4e" stroke-width="0.8"/>
+  <text x="564" y="89" font-family="'Courier New', Courier, monospace" font-size="10" fill="#00ff41" text-anchor="middle">Claude Certification</text>
+
+  <!-- Row 2 -->
+  <rect x="36" y="114" width="200" height="28" rx="4" fill="rgba(0,255,65,0.08)" stroke="#2d8a4e" stroke-width="0.8"/>
+  <text x="136" y="133" font-family="'Courier New', Courier, monospace" font-size="10" fill="#00ff41" text-anchor="middle">HackerRank Node.js (Int.)</text>
+
+  <rect x="250" y="114" width="200" height="28" rx="4" fill="rgba(0,255,65,0.08)" stroke="#2d8a4e" stroke-width="0.8"/>
+  <text x="350" y="133" font-family="'Courier New', Courier, monospace" font-size="10" fill="#00ff41" text-anchor="middle">MongoDB Certification</text>
+
+  <rect x="464" y="114" width="200" height="28" rx="4" fill="rgba(0,255,65,0.08)" stroke="#2d8a4e" stroke-width="0.8"/>
+  <text x="564" y="133" font-family="'Courier New', Courier, monospace" font-size="10" fill="#00ff41" text-anchor="middle">GeeksForGeeks C++ Prep</text>
+
+  <text x="400" y="186" font-family="'Courier New', Courier, monospace" font-size="9" fill="#39a860" text-anchor="middle" letter-spacing="2" opacity="0.6">— CREDENTIALS VERIFIED —</text>
+</svg>

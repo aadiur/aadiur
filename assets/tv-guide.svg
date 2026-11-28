@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="340" viewBox="0 0 800 340">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1.5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <radialGradient id="panel-bg" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#061a06"/>
+      <stop offset="100%" stop-color="#020d02"/>
+    </radialGradient>
+    <linearGradient id="wood-frame" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8B6914"/>
+      <stop offset="50%" stop-color="#7a5c10"/>
+      <stop offset="100%" stop-color="#5a420c"/>
+    </linearGradient>
+    <pattern id="scanlines" x="0" y="0" width="2" height="2" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="2" height="1" fill="rgba(0,0,0,0.12)"/>
+    </pattern>
+  </defs>
+
+  <!-- Wood outer frame -->
+  <rect x="0" y="0" width="800" height="340" rx="16" ry="16" fill="url(#wood-frame)"/>
+  <!-- Inner dark bevel -->
+  <rect x="8" y="8" width="784" height="324" rx="12" ry="12" fill="#1a1008"/>
+  <!-- Screen area -->
+  <rect x="16" y="16" width="768" height="308" rx="8" ry="8" fill="url(#panel-bg)"/>
+  <!-- Scanlines -->
+  <rect x="16" y="16" width="768" height="308" rx="8" ry="8" fill="url(#scanlines)" opacity="0.5"/>
+  <!-- Green border glow -->
+  <rect x="16" y="16" width="768" height="308" rx="8" ry="8" fill="none" stroke="#00ff41" stroke-width="1" opacity="0.2"/>
+
+  <!-- TV GUIDE header -->
+  <text x="36" y="48" font-family="'Courier New', Courier, monospace" font-size="13" fill="#39a860" letter-spacing="4" font-weight="bold">TV GUIDE</text>
+  <line x1="36" y1="56" x2="764" y2="56" stroke="#00ff41" stroke-width="0.8" opacity="0.35"/>
+
+  <!-- Column headers -->
+  <text x="36" y="74" font-family="'Courier New', Courier, monospace" font-size="9" fill="#2d8a4e" letter-spacing="2">CH</text>
+  <text x="80" y="74" font-family="'Courier New', Courier, monospace" font-size="9" fill="#2d8a4e" letter-spacing="2">PROGRAM</text>
+  <text x="300" y="74" font-family="'Courier New', Courier, monospace" font-size="9" fill="#2d8a4e" letter-spacing="2">DESCRIPTION</text>
+  <text x="740" y="74" font-family="'Courier New', Courier, monospace" font-size="9" fill="#2d8a4e" letter-spacing="1" text-anchor="middle">★</text>
+
+  <!-- Row divider -->
+  <line x1="36" y1="80" x2="764" y2="80" stroke="#2d8a4e" stroke-width="0.5" opacity="0.4"/>
+
+  <!-- Row 1: SortSense -->
+  <rect x="20" y="84" width="760" height="34" rx="2" fill="rgba(0,255,65,0.03)"/>
+  <text x="36" y="104" font-family="'Courier New', Courier, monospace" font-size="10" fill="#39a860">CH 01</text>
+  <text x="36" y="114" font-family="'Courier New', Courier, monospace" font-size="8" fill="#2d8a4e">────</text>
+  <!-- language dot: Python -->
+  <circle cx="78" cy="100" r="4" fill="#3572A5"/>
+  <text x="88" y="104" font-family="'Courier New', Courier, monospace" font-size="12" fill="#00ff41" font-weight="bold" filter="url(#glow)">SortSense</text>
+  <text x="300" y="104" font-family="'Courier New', Courier, monospace" font-size="10" fill="#39a860">AI-powered offline file organizer using Gemma4 &amp; Ollama.</text>
+  <text x="300" y="116" font-family="'Courier New', Courier, monospace" font-size="9" fill="#2d8a4e">Python · Ollama · Gemma4 · Pytest · Watchdog</text>
+  <text x="740" y="106" font-family="'Courier New', Courier, monospace" font-size="11" fill="#00ff41" text-anchor="middle">★ 1</text>
+  <line x1="36" y1="118" x2="764" y2="118" stroke="#2d8a4e" stroke-width="0.4" opacity="0.3"/>
+
+  <!-- Row 2: Findora -->
+  <rect x="20" y="120" width="760" height="34" rx="2" fill="rgba(0,255,65,0.02)"/>
+  <text x="36" y="140" font-family="'Courier New', Courier, monospace" font-size="10" fill="#39a860">CH 02</text>
+  <!-- language dot: C# -->
+  <circle cx="78" cy="136" r="4" fill="#178600"/>
+  <text x="88" y="140" font-family="'Courier New', Courier, monospace" font-size="12" fill="#00ff41" font-weight="bold" filter="url(#glow)">Findora</text>
+  <text x="300" y="140" font-family="'Courier New', Courier, monospace" font-size="10" fill="#39a860">Intelligent Windows desktop file search engine.</text>
+  <text x="300" y="152" font-family="'Courier New', Courier, monospace" font-size="9" fill="#2d8a4e">C# · .NET 8 · WPF · Python · SQLite · B+Tree</text>
+  <text x="740" y="142" font-family="'Courier New', Courier, monospace" font-size="11" fill="#00ff41" text-anchor="middle">★ 1</text>
+  <line x1="36" y1="154" x2="764" y2="154" stroke="#2d8a4e" stroke-width="0.4" opacity="0.3"/>
+
+  <!-- Row 3: DevFind -->
+  <rect x="20" y="156" width="760" height="34" rx="2" fill="rgba(0,255,65,0.03)"/>
+  <text x="36" y="176" font-family="'Courier New', Courier, monospace" font-size="10" fill="#39a860">CH 03</text>
+  <!-- language dot: Python -->
+  <circle cx="78" cy="172" r="4" fill="#3572A5"/>
+  <text x="88" y="176" font-family="'Courier New', Courier, monospace" font-size="12" fill="#00ff41" font-weight="bold" filter="url(#glow)">DevFind</text>
+  <text x="300" y="176" font-family="'Courier New', Courier, monospace" font-size="10" fill="#39a860">Semantic bug &amp; issue intelligence platform.</text>
+  <text x="300" y="188" font-family="'Courier New', Courier, monospace" font-size="9" fill="#2d8a4e">Python · Weaviate · RAG · Streamlit · BM25</text>
+  <text x="740" y="178" font-family="'Courier New', Courier, monospace" font-size="11" fill="#00ff41" text-anchor="middle">★ 1</text>
+  <line x1="36" y1="190" x2="764" y2="190" stroke="#2d8a4e" stroke-width="0.4" opacity="0.3"/>
+
+  <!-- Row 4: FileParserProj -->
+  <rect x="20" y="192" width="760" height="34" rx="2" fill="rgba(0,255,65,0.02)"/>
+  <text x="36" y="212" font-family="'Courier New', Courier, monospace" font-size="10" fill="#39a860">CH 04</text>
+  <!-- language dot: C -->
+  <circle cx="78" cy="208" r="4" fill="#555555"/>
+  <text x="88" y="212" font-family="'Courier New', Courier, monospace" font-size="12" fill="#00ff41" font-weight="bold" filter="url(#glow)">FileParserProj</text>
+  <text x="300" y="212" font-family="'Courier New', Courier, monospace" font-size="10" fill="#39a860">Multi-format file parser with ML anomaly detection.</text>
+  <text x="300" y="224" font-family="'Courier New', Courier, monospace" font-size="9" fill="#2d8a4e">C · Python · Scikit-learn · Arduino · JSON Schema</text>
+  <text x="740" y="214" font-family="'Courier New', Courier, monospace" font-size="11" fill="#00ff41" text-anchor="middle">★ 1</text>
+  <line x1="36" y1="226" x2="764" y2="226" stroke="#2d8a4e" stroke-width="0.4" opacity="0.3"/>
+
+  <!-- Row 5: ReviewPulse -->
+  <rect x="20" y="228" width="760" height="34" rx="2" fill="rgba(0,255,65,0.03)"/>
+  <text x="36" y="248" font-family="'Courier New', Courier, monospace" font-size="10" fill="#39a860">CH 05</text>
+  <!-- language dot: Python -->
+  <circle cx="78" cy="244" r="4" fill="#3572A5"/>
+  <text x="88" y="248" font-family="'Courier New', Courier, monospace" font-size="12" fill="#00ff41" font-weight="bold" filter="url(#glow)">ReviewPulse</text>
+  <text x="300" y="248" font-family="'Courier New', Courier, monospace" font-size="10" fill="#39a860">AI-powered review intelligence tool.</text>
+  <text x="300" y="260" font-family="'Courier New', Courier, monospace" font-size="9" fill="#2d8a4e">Python · NLP · Transformers · HuggingFace</text>
+  <text x="740" y="250" font-family="'Courier New', Courier, monospace" font-size="11" fill="#00ff41" text-anchor="middle">★ 1</text>
+  <line x1="36" y1="262" x2="764" y2="262" stroke="#2d8a4e" stroke-width="0.4" opacity="0.3"/>
+
+  <!-- Row 6: LeetCode-Visualizer -->
+  <rect x="20" y="264" width="760" height="34" rx="2" fill="rgba(0,255,65,0.02)"/>
+  <text x="36" y="284" font-family="'Courier New', Courier, monospace" font-size="10" fill="#39a860">CH 06</text>
+  <!-- language dot: JS -->
+  <circle cx="78" cy="280" r="4" fill="#f7df1e"/>
+  <text x="88" y="284" font-family="'Courier New', Courier, monospace" font-size="12" fill="#00ff41" font-weight="bold" filter="url(#glow)">LeetCode-Visualizer</text>
+  <text x="300" y="284" font-family="'Courier New', Courier, monospace" font-size="10" fill="#39a860">Browser-based algorithm visualizer with custom interpreter.</text>
+  <text x="300" y="296" font-family="'Courier New', Courier, monospace" font-size="9" fill="#2d8a4e">JavaScript · Python · Chrome Extension · AST</text>
+  <text x="740" y="286" font-family="'Courier New', Courier, monospace" font-size="11" fill="#00ff41" text-anchor="middle">★ 1</text>
+  <line x1="36" y1="298" x2="764" y2="298" stroke="#2d8a4e" stroke-width="0.4" opacity="0.3"/>
+
+  <!-- Bottom bar -->
+  <text x="400" y="322" font-family="'Courier New', Courier, monospace" font-size="9" fill="#39a860" text-anchor="middle" letter-spacing="2" opacity="0.7">[ PRESS ↵ TO SELECT CHANNEL ]</text>
+</svg>

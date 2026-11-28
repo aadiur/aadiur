@@ -1,168 +1,250 @@
-[README (14).md](https://github.com/user-attachments/files/30575644/README.14.md)
+<!--
+╔══════════════════════════════════════════════════════════════════╗
+║          AADIUR — RETRO TV GITHUB PROFILE README                 ║
+║          Designed to match CRT / retro television aesthetic      ║
+╚══════════════════════════════════════════════════════════════════╝
+-->
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f0524,50:2d1b69,100:6d28d9&height=180&section=header&text=Aadi%20UR&fontSize=55&fontColor=e9d5ff&animation=fadeIn&fontAlignY=40" width="100%"/>
+<!-- ═══════════════════════════════════════════════════════════
+     CHANNEL 01 — NOW SHOWING: IDENTITY
+     Main CRT Television Frame + Profile Introduction
+     ═══════════════════════════════════════════════════════════ -->
 
-<img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=600&size=22&duration=3000&pause=800&color=A78BFA&center=true&vCenter=true&width=650&lines=Computer+Science+Undergraduate;Aspiring+Software+Engineer;DSA+%26+Problem+Solving;Exploring+AI%2FML" />
-
-<br/>
-
-[![Portfolio](https://img.shields.io/badge/Portfolio-Visit-2d1b69?style=for-the-badge&logo=vercel&logoColor=white)](https://aadiur.github.io)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-2d1b69?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/aadi-ur-7441363b4/)
-[![Email](https://img.shields.io/badge/Email-Message%20Me-2d1b69?style=for-the-badge&logo=gmail&logoColor=white)](mailto:Aadiur710@gmail.com)
-[![GitHub](https://img.shields.io/badge/GitHub-Follow-2d1b69?style=for-the-badge&logo=github&logoColor=white)](https://github.com/aadiur)
-
-<br/>
-
-![Profile Views](https://komarev.com/ghpvc/?username=aadiur&label=PROFILE+VIEWS&color=6d28d9&style=for-the-badge)
-[![Followers](https://img.shields.io/github/followers/aadiur?label=FOLLOWERS&style=for-the-badge&color=6d28d9&labelColor=1f2937)](https://github.com/aadiur?tab=followers)
-[![Stars](https://img.shields.io/github/stars/aadiur?label=STARS&style=for-the-badge&color=6d28d9&labelColor=1f2937)](https://github.com/aadiur?tab=repositories)
+<img src="assets/tv-header.svg" alt="Aadi Ur — Retro TV Profile" width="800"/>
 
 </div>
 
 <br/>
 
-<div align="center">
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=aadiur&theme=react-dark&hide_border=true&bg_color=0d0221&color=a78bfa&line=8b5cf6&point=e9d5ff" width="100%"/>
-
-<img src="https://raw.githubusercontent.com/aadiur/aadiur/output/github-contribution-grid-snake-dark.svg" width="100%"/>
-</div>
-
-<br/>
-
-## 🪞 About Me
-
-I'm **Aadi UR**, a B.Tech Computer Science student at **Amrita School of Computing, Coimbatore** (Class of 2029), based in **Coimbatore, India**, building depth in **Data Structures & Algorithms**, **backend engineering**, and **AI/ML** — fundamentals first, frameworks second.
-
-**Currently:** strengthening DSA, learning system design, exploring applied AI/ML, and building backend + SQL skills.
-
-**Open to:** internships, open-source contributions, and student engineering collaborations.
+<!-- ─────────────────────────────────────────────────────────── -->
+<!--  PROFILE QUICK STATS (using live GitHub stats cards)        -->
+<!-- ─────────────────────────────────────────────────────────── -->
 
 <div align="center">
 
-| 🧩 Software Engineering | 🧮 DSA | ⚙️ Backend | 🤖 AI/ML |
-|:---:|:---:|:---:|:---:|
-| Clean code, strong fundamentals | Daily problem solving, pattern-first | Node.js, SQL-driven systems | Applied, foundations-up |
+[![GitHub followers](https://img.shields.io/github/followers/aadiur?style=flat-square&color=00ff41&labelColor=0d1117&logo=github&logoColor=00ff41&label=FOLLOWERS)](https://github.com/aadiur?tab=followers)
+[![GitHub stars](https://img.shields.io/github/stars/aadiur?style=flat-square&color=00ff41&labelColor=0d1117&logo=github&logoColor=00ff41&label=STARS)](https://github.com/aadiur)
+[![Profile views](https://komarev.com/ghpvc/?username=aadiur&color=00ff41&style=flat-square&label=PROFILE+VIEWS)](https://github.com/aadiur)
 
 </div>
 
 <br/>
 
-## 🧠 Engineering Dashboard
+<!-- ═══════════════════════════════════════════════════════════
+     CHANNEL 04 — ACTIVITY: GitHub Contribution Heatmap TV
+     ═══════════════════════════════════════════════════════════ -->
 
 <div align="center">
 
-| **Languages** *(priority order)* | **Frameworks** |
-|:---:|:---:|
-| <img src="https://skillicons.dev/icons?i=cpp,python,java,js,c" width="180"/> | <img src="https://skillicons.dev/icons?i=html,css,js,nodejs" width="150"/> |
+<img src="assets/tv-activity.svg" alt="Activity — CH 04" width="800"/>
 
-| **Databases** | **Tools & Workflow** |
-|:---:|:---:|
-| <img src="https://skillicons.dev/icons?i=mysql,postgres" width="80"/> | <img src="https://skillicons.dev/icons?i=git,github,vscode" width="120"/> |
+</div>
+
+<div align="center">
+
+<!-- Live contribution snake animation -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aadiur/aadiur/output/github-contribution-grid-snake-dark.svg"/>
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/aadiur/aadiur/output/github-contribution-grid-snake.svg"/>
+  <img alt="Contribution Snake" src="https://raw.githubusercontent.com/aadiur/aadiur/output/github-contribution-grid-snake-dark.svg" width="760"/>
+</picture>
+
+</div>
+
+<div align="center">
+
+<!-- Live GitHub stats using github-readme-stats -->
+![GitHub Stats](https://github-readme-stats.vercel.app/api?username=aadiur&show_icons=true&theme=chartreuse-dark&bg_color=020d02&border_color=00ff41&icon_color=00ff41&title_color=00ff41&text_color=39a860&hide_border=false&include_all_commits=true&count_private=true)
 
 </div>
 
 <br/>
 
-## 🤖 AI / ML Focus
+<!-- ═══════════════════════════════════════════════════════════
+     CHANNEL 02 — TV GUIDE: Projects
+     ═══════════════════════════════════════════════════════════ -->
 
-| Domain | Status | Notes |
-|---|:---:|---|
-| Machine Learning Foundations | 🟣 Learning | Building core statistical & algorithmic intuition |
-| Deep Learning | ⚪ Planned | Queued after ML foundations |
-| Natural Language Processing | ⚪ Planned | Interest area, not yet started |
-| Applied AI Tooling | 🟣 Learning | Using AI tools inside real engineering workflows |
-| Data Engineering / SQL | 🟣 Learning | MySQL & PostgreSQL, query design |
+<div align="center">
 
-*🟣 Actively learning &nbsp;&nbsp;|&nbsp;&nbsp; ⚪ Planned / upcoming*
+<img src="assets/tv-guide.svg" alt="TV Guide — Projects" width="800"/>
 
-## 🧩 DSA Dashboard
+</div>
 
-**🎯 Current Goal**
-> Build daily consistency in problem solving and strengthen core pattern recognition — arrays, strings, recursion, and complexity analysis first.
+<br/>
 
-**📈 Topic Progress**
+<!-- Project links row (plain text below the guide, as seen in screenshots) -->
+<div align="center">
 
-| Topic | Progress |
-|---|---|
-| Arrays & Strings | 🟪🟪🟪⬜⬜ |
-| Recursion & Backtracking | 🟪🟪⬜⬜⬜ |
-| Trees & Graphs | 🟪⬜⬜⬜⬜ |
-| Dynamic Programming | ⬜⬜⬜⬜⬜ |
-| System Design Basics | 🟪⬜⬜⬜⬜ |
+[**SortSense**](https://github.com/aadiur/SortSense) · [**Findora**](https://github.com/aadiur/Findora) · [**DevFind**](https://github.com/aadiur/DevFind) · [**FileParserProj**](https://github.com/aadiur/FileParserProj) · [**ReviewPulse**](https://github.com/aadiur/ReviewPulse) · [**LeetCode-Visualizer**](https://github.com/aadiur/LeetCode-Visualizer)
 
-**🗺️ Roadmap**
+</div>
+
+<br/>
+
+<!-- ═══════════════════════════════════════════════════════════
+     CHANNEL 03 — CHANNELS: Technical Skills / Languages
+     ═══════════════════════════════════════════════════════════ -->
+
+<div align="center">
+
+<img src="assets/channels-skills.svg" alt="Channels — Skills" width="800"/>
+
+</div>
+
+<br/>
+
+<!-- Live language stats card -->
+<div align="center">
+
+![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=aadiur&layout=compact&theme=chartreuse-dark&bg_color=020d02&border_color=00ff41&title_color=00ff41&text_color=39a860&hide_border=false&langs_count=8)
+
+</div>
+
+<br/>
+
+<!-- ═══════════════════════════════════════════════════════════
+     CHANNEL 05 — EXPERIENCE
+     ═══════════════════════════════════════════════════════════ -->
+
+<div align="center">
+
+<img src="assets/experience.svg" alt="Experience" width="800"/>
+
+</div>
+
+<br/>
+
+<!-- ═══════════════════════════════════════════════════════════
+     CHANNEL 06 — EDUCATION
+     ═══════════════════════════════════════════════════════════ -->
+
+<div align="center">
+
+<img src="assets/education.svg" alt="Education" width="800"/>
+
+</div>
+
+<br/>
+
+<!-- ═══════════════════════════════════════════════════════════
+     CHANNEL 07 — HACKATHONS & ACHIEVEMENTS
+     ═══════════════════════════════════════════════════════════ -->
+
+<div align="center">
+
+<img src="assets/hackathons.svg" alt="Hackathons & Achievements" width="800"/>
+
+</div>
+
+<br/>
+
+<!-- ═══════════════════════════════════════════════════════════
+     CHANNEL 08 — CERTIFICATIONS
+     ═══════════════════════════════════════════════════════════ -->
+
+<div align="center">
+
+<img src="assets/certifications.svg" alt="Certifications" width="800"/>
+
+</div>
+
+<br/>
+
+<!-- ═══════════════════════════════════════════════════════════
+     CHANNEL 09 — CODING PROFILES & CONTACT
+     Retro-styled contact/links panel
+     ═══════════════════════════════════════════════════════════ -->
+
+<div align="center">
+
+<!--  Contact panel as HTML table styled inline -->
+<table>
+<tr>
+<td align="center" width="200">
+
+[![GitHub](https://img.shields.io/badge/GitHub-aadiur-00ff41?style=for-the-badge&logo=github&logoColor=00ff41&labelColor=0d1117&color=0d1117)](https://github.com/aadiur)
+
+**`CH 09-A`**
+
+</td>
+<td align="center" width="200">
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-aadi--ur-00ff41?style=for-the-badge&logo=linkedin&logoColor=00ff41&labelColor=0d1117&color=0d1117)](https://www.linkedin.com/in/aadi-ur-7441363b4/)
+
+**`CH 09-B`**
+
+</td>
+<td align="center" width="200">
+
+[![LeetCode](https://img.shields.io/badge/LeetCode-Aadi__UR-00ff41?style=for-the-badge&logo=leetcode&logoColor=00ff41&labelColor=0d1117&color=0d1117)](https://leetcode.com/u/Aadi_UR/)
+
+**`CH 09-C`**
+
+</td>
+<td align="center" width="200">
+
+[![Email](https://img.shields.io/badge/Email-Aadi.ur%40gmail.com-00ff41?style=for-the-badge&logo=gmail&logoColor=00ff41&labelColor=0d1117&color=0d1117)](mailto:Aadi.ur@gmail.com)
+
+**`CH 09-D`**
+
+</td>
+</tr>
+</table>
+
+</div>
+
+<br/>
+
+<!-- ═══════════════════════════════════════════════════════════
+     CHANNEL 10 — TECH STACK BADGES
+     ═══════════════════════════════════════════════════════════ -->
+
+<div align="center">
+
+<!-- Languages -->
+![C++](https://img.shields.io/badge/C++-Proficient-00ff41?style=flat-square&logo=c%2B%2B&logoColor=00ff41&labelColor=0d1117)
+![Python](https://img.shields.io/badge/Python-Advanced-00ff41?style=flat-square&logo=python&logoColor=00ff41&labelColor=0d1117)
+![C%23](https://img.shields.io/badge/C%23-.NET8-00ff41?style=flat-square&logo=csharp&logoColor=00ff41&labelColor=0d1117)
+![JavaScript](https://img.shields.io/badge/JavaScript-Intermediate-00ff41?style=flat-square&logo=javascript&logoColor=00ff41&labelColor=0d1117)
+![Java](https://img.shields.io/badge/Java-Intermediate-00ff41?style=flat-square&logo=openjdk&logoColor=00ff41&labelColor=0d1117)
+![C](https://img.shields.io/badge/C-Working-00ff41?style=flat-square&logo=c&logoColor=00ff41&labelColor=0d1117)
+![SQL](https://img.shields.io/badge/SQL-Working-00ff41?style=flat-square&logo=postgresql&logoColor=00ff41&labelColor=0d1117)
+
+<!-- Frameworks & AI -->
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=00ff41&labelColor=0d1117)
+![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=00ff41&labelColor=0d1117)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=00ff41&labelColor=0d1117)
+![HuggingFace](https://img.shields.io/badge/HuggingFace-FFD21E?style=flat-square&logo=huggingface&logoColor=00ff41&labelColor=0d1117)
+![Ollama](https://img.shields.io/badge/Ollama-Gemma4-00ff41?style=flat-square&logoColor=00ff41&labelColor=0d1117)
+![Weaviate](https://img.shields.io/badge/Weaviate-VectorDB-00ff41?style=flat-square&logoColor=00ff41&labelColor=0d1117)
+
+<!-- Tools -->
+![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=00ff41&labelColor=0d1117)
+![VSCode](https://img.shields.io/badge/VSCode-007ACC?style=flat-square&logo=visualstudiocode&logoColor=00ff41&labelColor=0d1117)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?style=flat-square&logo=postgresql&logoColor=00ff41&labelColor=0d1117)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=00ff41&labelColor=0d1117)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=00ff41&labelColor=0d1117)
+
+</div>
+
+<br/>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FOOTER — Retro TV sign-off
+     ═══════════════════════════════════════════════════════════ -->
+
+<div align="center">
+
 ```
-Phase 1: Arrays, Strings, Math
-Phase 2: Recursion, Backtracking
-Phase 3: Trees, Graphs, Greedy
-Phase 4: Dynamic Programming
-Phase 5: System Design + Mock Interviews
+╔════════════════════════════════════════════════════════╗
+║  ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  ║
+║  ░  SIGNAL OFF  ·  @AADIUR  ·  GITHUB.COM/AADIUR   ░  ║
+║  ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  ║
+╚════════════════════════════════════════════════════════╝
 ```
 
-**🏆 Contest Journey**
-> Currently practicing independently on LeetCode. Contest participation will be tracked here as I begin entering rated contests.
-
-<br/>
-
-## 💼 Experience
-
-**Software Engineering Student** — *Amrita School of Computing*
-`2025 – Present`
-
-Building core CS fundamentals through coursework and self-directed practice, with hands-on focus on backend development and applied AI/ML.
-
-- Consistent DSA practice with a pattern-first approach
-- Backend development with Node.js and SQL-driven systems
-- Practicing clean, maintainable code across C++, Python, and Java
-
-`DSA` `Backend Development` `SQL` `AI/ML Fundamentals` `Node.js`
-
-<br/>
-
-## 📜 Certifications
-
-<div align="center">
-
-[![Oracle Java Foundations](https://img.shields.io/badge/Oracle-Java%20Foundations-6d28d9?style=for-the-badge&logo=oracle&logoColor=white)](#)
-[![C++ GeeksforGeeks](https://img.shields.io/badge/GeeksforGeeks-C%2B%2B%20Course-6d28d9?style=for-the-badge&logo=geeksforgeeks&logoColor=white)](#)
-[![IBM AI Certification](https://img.shields.io/badge/IBM-AI%20Certification-6d28d9?style=for-the-badge&logo=ibm&logoColor=white)](#)
-
-</div>
-
-<br/>
-
-## 🧑‍💻 Coding Profile
-
-<div align="center">
-
-[![LeetCode](https://img.shields.io/badge/LeetCode-Aadi__UR-6d28d9?style=for-the-badge&logo=leetcode&logoColor=white)](https://leetcode.com/u/Aadi_UR/)
-
-</div>
-
-## 📊 GitHub Analytics
-
-<div align="center">
-
-<img src="https://github-stats-extended.vercel.app/api?username=aadiur&show_icons=true&theme=radical&hide_border=true&bg_color=0d0221&title_color=a78bfa&icon_color=8b5cf6&text_color=e9d5ff" />
-
-<img src="https://github-stats-extended.vercel.app/api/top-langs/?username=aadiur&layout=compact&theme=radical&hide_border=true&bg_color=0d0221&title_color=a78bfa&text_color=e9d5ff" />
-
-</div>
-
-<br/>
-
-<div align="center">
-
-## 📬 Connect
-
-[![Email](https://img.shields.io/badge/Email-Aadiur710%40gmail.com-6d28d9?style=for-the-badge&logo=gmail&logoColor=white)](mailto:Aadiur710@gmail.com)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Aadi%20UR-6d28d9?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/aadi-ur-7441363b4/)
-[![GitHub](https://img.shields.io/badge/GitHub-aadiur-6d28d9?style=for-the-badge&logo=github&logoColor=white)](https://github.com/aadiur)
-
-*"Consistency compounds — one problem, one commit, one concept at a time."*
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:6d28d9,50:2d1b69,100:0f0524&height=120&section=footer" width="100%"/>
+*"Building AI-powered tools, one commit at a time."*
 
 </div>

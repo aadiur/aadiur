@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="260" viewBox="0 0 800 260">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1.5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <radialGradient id="panel-bg" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#061a06"/>
+      <stop offset="100%" stop-color="#020d02"/>
+    </radialGradient>
+    <linearGradient id="wood-frame" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8B6914"/>
+      <stop offset="50%" stop-color="#7a5c10"/>
+      <stop offset="100%" stop-color="#5a420c"/>
+    </linearGradient>
+    <pattern id="scanlines" x="0" y="0" width="2" height="2" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="2" height="1" fill="rgba(0,0,0,0.12)"/>
+    </pattern>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="260" rx="16" ry="16" fill="url(#wood-frame)"/>
+  <rect x="8" y="8" width="784" height="244" rx="12" ry="12" fill="#1a1008"/>
+  <rect x="16" y="16" width="768" height="228" rx="8" ry="8" fill="url(#panel-bg)"/>
+  <rect x="16" y="16" width="768" height="228" rx="8" ry="8" fill="url(#scanlines)" opacity="0.5"/>
+  <rect x="16" y="16" width="768" height="228" rx="8" ry="8" fill="none" stroke="#00ff41" stroke-width="1" opacity="0.15"/>
+
+  <!-- HACKATHONS header -->
+  <text x="36" y="46" font-family="'Courier New', Courier, monospace" font-size="13" fill="#39a860" letter-spacing="4" font-weight="bold">HACKATHONS &amp; ACHIEVEMENTS</text>
+  <line x1="36" y1="54" x2="764" y2="54" stroke="#00ff41" stroke-width="0.8" opacity="0.35"/>
+
+  <!-- Achievement list -->
+  <text x="36" y="80" font-family="'Courier New', Courier, monospace" font-size="10" fill="#00ff41" filter="url(#glow)">▸</text>
+  <text x="52" y="80" font-family="'Courier New', Courier, monospace" font-size="10" fill="#39a860" font-weight="bold">Adobe University Hackathon 2026</text>
+  <text x="52" y="94" font-family="'Courier New', Courier, monospace" font-size="9" fill="#2d8a4e">Cleared Round 1 and advanced to Round 2; attempted a case study focused on brand visibility.</text>
+
+  <text x="36" y="116" font-family="'Courier New', Courier, monospace" font-size="10" fill="#00ff41" filter="url(#glow)">▸</text>
+  <text x="52" y="116" font-family="'Courier New', Courier, monospace" font-size="10" fill="#39a860" font-weight="bold">MLH Hacktoberfest HackDay — iDEA Club × Init Club</text>
+  <text x="52" y="130" font-family="'Courier New', Courier, monospace" font-size="9" fill="#2d8a4e">Shortlisted after Round 1 of the competitive hackathon event.</text>
+
+  <text x="36" y="152" font-family="'Courier New', Courier, monospace" font-size="10" fill="#00ff41" filter="url(#glow)">▸</text>
+  <text x="52" y="152" font-family="'Courier New', Courier, monospace" font-size="10" fill="#39a860" font-weight="bold">Smart India Hackathon</text>
+  <text x="52" y="166" font-family="'Courier New', Courier, monospace" font-size="9" fill="#2d8a4e">Participated in team-based problem-solving and product development challenge.</text>
+
+  <text x="36" y="188" font-family="'Courier New', Courier, monospace" font-size="10" fill="#00ff41" filter="url(#glow)">▸</text>
+  <text x="52" y="188" font-family="'Courier New', Courier, monospace" font-size="10" fill="#39a860" font-weight="bold">DSA Problem Solving</text>
+  <text x="52" y="202" font-family="'Courier New', Courier, monospace" font-size="9" fill="#2d8a4e">Solved 250+ problems across coding platforms, including 100+ LeetCode problems with 300+ submissions.</text>
+
+  <text x="400" y="236" font-family="'Courier New', Courier, monospace" font-size="9" fill="#39a860" text-anchor="middle" letter-spacing="2" opacity="0.6">— ACHIEVEMENT LOG END —</text>
+</svg>
