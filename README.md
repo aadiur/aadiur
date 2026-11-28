@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/35554977/README.md)
+(https://github.com/user-attachments/files/35554977/README.md)
 <!--
 ╔══════════════════════════════════════════════════════════════════╗
 ║          AADIUR — RETRO TV GITHUB PROFILE README                 ║
