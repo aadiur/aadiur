@@ -16,7 +16,7 @@
 
 </div>
 
-<br/>
+---
 
 <!-- ─────────────────────────────────────────────────────────── -->
 <!--  PROFILE QUICK STATS (using live GitHub stats cards)        -->
@@ -30,7 +30,7 @@
 
 </div>
 
-<br/>
+---
 
 <!-- ═══════════════════════════════════════════════════════════
      CHANNEL 04 — ACTIVITY: GitHub Contribution Heatmap TV
