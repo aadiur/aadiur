@@ -134,7 +134,7 @@
   <text x="430" y="375" font-family="'Courier New', Courier, monospace" font-size="9" fill="#2d8a4e">AVG 9/week</text>
 
   <!-- Generated timestamp (small) -->
-  <text x="88" y="390" font-family="'Courier New', Courier, monospace" font-size="7" fill="#1a5c32" opacity="0.7">updated 2026-12-09 13:52 UTC</text>
+  <text x="88" y="390" font-family="'Courier New', Courier, monospace" font-size="7" fill="#1a5c32" opacity="0.7">updated 2026-12-10 16:05 UTC</text>
 
   <!-- ═══ Bottom bar on screen ═══ -->
   <rect x="72" y="410" width="566" height="28" fill="rgba(0,20,0,0.7)"/>
