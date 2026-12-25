@@ -25,9 +25,6 @@ ICONS = json.loads((ROOT / "scripts/icons.json").read_text(encoding="utf-8"))
 # ── CONTENT ──────────────────────────────────────────────────────────────────
 USER = "aadiur"
 NAME = "Aadi Ur"
-BIO = ["B.Tech CSE @ Amrita Vishwa Vidyapeetham. Exploring computer",
-       "networks, DSA & modern C++. Building AI-powered projects.",
-       "Open to internships & collaboration."]
 
 SLOT = 10       # seconds each track plays
 MAX_TRACKS = 8  # rows that fit beside the cassette
@@ -111,13 +108,16 @@ EXPERIENCE = [
 
 # ── STYLE ────────────────────────────────────────────────────────────────────
 W = 854
-BLUE, NAVY, CREAM, INK = "#3873a3", "#264f72", "#f0e8d6", "#1b1d23"
-SOFT, RULE, CELL = "#5b5a55", "#ddd4bf", "#dbd2bc"
+BLUE, CREAM, INK = "#3873a3", "#f0e8d6", "#1b1d23"
+SOFT = "#5b5a55"
+# every panel: same surface, border, margins and one accent colour
+PANEL, EDGE, TEXT, MUTE, ACCENT = "#0d1117", "#2a313c", "#e6edf3", "#8b949e", "#5fa3d9"
+LEFT, RIGHT = 32, W - 32
 SANS = "'Segoe UI',-apple-system,BlinkMacSystemFont,'Noto Sans',Helvetica,Arial,sans-serif"
 MONO = "ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace"
 LANG = {  # icon, badge colour, bar colour
     "Python": ("python", "#3873a3"), "JavaScript": ("javascript", "#9a953c"), "HTML": ("html5", "#d63d26"),
-    "C#": ("dotnet", "#7347d6"), "C": ("c", "#555555"), "C++": ("cplusplus", "#c2457a"),
+    "C#": ("dotnet", "#7347d6"), "C": ("c", "#7d8590"), "C++": ("cplusplus", "#c2457a"),
 }
 
 
@@ -125,16 +125,6 @@ def t(x, y, s, size=13, fill=INK, w=400, font="s", anchor="start", sp=0):
     return (f'<text x="{x}" y="{y}" class="{font}" font-size="{size}" font-weight="{w}" fill="{fill}"'
             + (f' text-anchor="{anchor}"' if anchor != "start" else "")
             + (f' letter-spacing="{sp}"' if sp else "") + f'>{escape(s)}</text>')
-
-
-def badge(x, y, lang, size=18):
-    if lang not in LANG:
-        return ""
-    icon, colour = LANG[lang]
-    pad = size * .2
-    return (f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="4" fill="{colour}"/>'
-            f'<path transform="translate({x + pad:.1f} {y + pad:.1f}) scale({(size - 2 * pad) / 24:.4f})" '
-            f'fill="#fff" d="{ICONS[icon]}"/>')
 
 
 def fit(s, n):
@@ -148,12 +138,13 @@ def svg(h, label, body, css="", w=W, x=0, y=0):
             f'@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>{body}</svg>')
 
 
-def card(h, title, label, body, css=""):
-    frame = (f'<clipPath id="c"><rect width="{W}" height="{h}" rx="13"/></clipPath>'
-             f'<g clip-path="url(#c)"><rect width="{W}" height="{h}" fill="{CREAM}"/>'
-             f'<rect width="{W}" height="33" fill="{BLUE}"/></g>'
-             + t(35, 21, title.upper(), 11.5, "#fff", 700, "m", sp=1))
-    return svg(h, label, frame + body, css)
+def title(s, x=LEFT, y=36):
+    return t(x, y, s, 14, TEXT, 600)
+
+
+def card(h, name, label, body, css=""):
+    return svg(h, label, f'<rect x=".5" y=".5" width="{W - 1}" height="{h - 1}" rx="12" fill="{PANEL}" stroke="{EDGE}"/>'
+               + title(name) + body, css)
 
 
 # ── CARDS ────────────────────────────────────────────────────────────────────
@@ -192,7 +183,7 @@ def cassette(d, only=None):
          f'<clipPath id="l"><rect x="29" y="25" width="358" height="145" rx="7"/></clipPath>'
          f'<g clip-path="url(#l)"><rect x="29" y="25" width="358" height="145" fill="{CREAM}"/>'
          f'<rect x="29" y="25" width="358" height="25" fill="{BLUE}"/></g>',
-         t(45, 81, NAME, 23, INK, 800), t(45, 104, f'Greatest hits, {date.today().year}', 14, SOFT),
+         t(45, 81, NAME, 23, INK, 800), t(45, 104, f'Selected projects, {date.today().year}', 14, SOFT),
          avatar(346, 82, 26, "#fff", 3, d["avatar"], "a"),
          '<rect x="87" y="116" width="243" height="45" rx="22.5" fill="#14151b"/>'
          '<path d="M116 155 L300 156" stroke="#3b2620" stroke-width="2.5"/>']
@@ -201,7 +192,7 @@ def cassette(d, only=None):
                         for a in range(0, 360, 60))
         o.append(f'<circle cx="{cx}" cy="138.5" r="{r}" fill="#3b2620"/><g transform="translate({cx} 138.5)">'
                  f'<g class="reel" fill="{CREAM}"><circle r="4.6"/>{teeth}</g></g>')
-    o += ['<path d="M39 189 l8 4.5 -8 4.5z" fill="#3fb950"/>', t(55, 198, "NOW PLAYING", 11, "#3fb950", 400, "m", sp=1),
+    o += [f'<path d="M39 189 l8 4.5 -8 4.5z" fill="{ACCENT}"/>', t(55, 198, "NOW PLAYING", 11, ACCENT, 400, "m", sp=1),
           '<rect x="39" y="229" width="338" height="4" rx="2" fill="#3a3d4d"/>',
           f'<rect class="prog" x="39" y="229" width="338" height="4" rx="2" fill="{BLUE}"/>']
     for i, r in enumerate(deck):
@@ -211,9 +202,9 @@ def cassette(d, only=None):
         o.append(f'<g class="{"" if only == i else f"k k{i}"}"><path transform="translate(43 30.5) scale(.6)" fill="#fff" d="{ICONS[LANG[lang][0]]}"/>'
                  + t(64, 42, f"SIDE A · {lang.upper()}", 11.5, "#fff", 700, "m", sp=1)
                  + t(39, 219, fit(r["name"], 30), 15, "#fff", 700)
-                 + t(377, 219, f'{i + 1:02d}/{len(deck):02d}  ★ {r["stars"]}', 11, "#9aa0ac", 400, "m", "end") + "</g>")
+                 + t(377, 219, f"{i + 1:02d}/{len(deck):02d}", 11, "#9aa0ac", 400, "m", "end") + "</g>")
     if only is not None:
-        o.append(t(377, 198, "TAP TAPE TO PLAY ALL", 9, "#9aa0ac", 400, "m", "end", .5))
+        o.append(t(377, 198, "CLICK TAPE TO PLAY ALL", 9, "#9aa0ac", 400, "m", "end", .5))
     css = ("@keyframes r{to{transform:rotate(360deg)}}.reel{animation:r 5s linear infinite}"
            "@keyframes p{from{transform:scaleX(0)}}.prog{transform-box:fill-box;transform-origin:left;"
            f"animation:p {SLOT}s linear infinite}}") + slot_css(len(deck))
@@ -223,30 +214,32 @@ def cassette(d, only=None):
 # Widths in README.md, in percent. A row plus the cassette fit side by side, but two rows never do, at any
 # screen size (GitHub adds 20px beside each row). That is what keeps the rows in one column.
 TAPE_PC, ROW_PC = 44, 48.5
-ROW_W, ROW_H, HEAD_H = 448, 28, 29
+ROW_W, ROW_H, HEAD_H = 448, 27, 38
 PANEL_H = 264  # as tall as the cassette beside it
 
 
 def slice_(h, body, label, css="", corners=""):
-    """One strip of the dark tracklist panel. Strips stack without gaps, and each is its own link."""
-    r = 13
-    path = {"top": f"M0 {h}V{r}a{r} {r} 0 0 1 {r} -{r}H{ROW_W - r}a{r} {r} 0 0 1 {r} {r}V{h}z",
-            "bottom": f"M0 0V{h - r}a{r} {r} 0 0 0 {r} {r}H{ROW_W - r}a{r} {r} 0 0 0 {r} -{r}V0z",
-            "": f"M0 0H{ROW_W}V{h}H0z"}[corners]
-    return svg(h, label, f'<path d="{path}" fill="#0d1117"/>' + body, css, ROW_W)
+    """One strip of the tracklist panel. Strips stack without gaps, and each is its own link."""
+    r, a, b = 13, .5, ROW_W - .5
+    path = {"top": f"M{a} {h}V{r}a{r} {r} 0 0 1 {r} -{r - .5}H{b - r}a{r} {r} 0 0 1 {r} {r - .5}V{h}",
+            "bottom": f"M{a} 0V{h - r}a{r} {r} 0 0 0 {r} {r - .5}H{b - r}a{r} {r} 0 0 0 {r} -{r - .5}V0",
+            "": f"M{a} 0V{h}M{b} 0V{h}"}[corners]
+    back = f'<path d="M1 0H{ROW_W - 1}V{h}H1z" fill="{PANEL}"/>' if not corners else ""
+    return svg(h, label, back + f'<path d="{path}" fill="{PANEL if corners else "none"}" stroke="{EDGE}"/>' + body, css, ROW_W)
 
 
 def track_row(d, i, lit=None):
     """A tracklist row: plain, "on" (highlighted), or "auto" (highlighted while its track plays)."""
     r = d["deck"][i]
-    name = badge(42, 5, r["lang"]) + t(68 if r["lang"] in LANG else 42, 19.5, fit(r["name"], 28), 15, "#f0f6fc", 600)
-    body = (t(14, 19, f"{i + 1:02d}", 11, "#8b949e", 400, "m") + name
-            + t(ROW_W - 12, 19, f'★ {r["stars"]}', 11.5, "#8b949e", 400, "m", "end"))
+
+    def words(name, side):
+        return t(52, 18.5, fit(r["name"], 28), 14.5, name, 600) + t(ROW_W - 22, 18.5, r["lang"] or "", 12, side, 400, "s", "end")
+
+    body = t(22, 18.5, f"{i + 1:02d}", 11, MUTE, 400, "m") + words(TEXT, MUTE)
     if lit:
-        body += (f'<g class="{f"k k{i}" if lit == "auto" else ""}"><rect x="5" y="1" width="{ROW_W - 10}" height="{ROW_H - 2}" rx="6" fill="#1c3f5c"/>'
-                 '<path d="M15 9.5l9 5-9 5z" fill="#3fb950"/>' + name
-                 + t(ROW_W - 12, 19, f'★ {r["stars"]}', 11.5, "#f0f6fc", 400, "m", "end") + "</g>")
-    return slice_(ROW_H, body, f'{r["name"]}, {r["stars"]} stars', slot_css(len(d["deck"])) if lit == "auto" else "")
+        body += (f'<g class="{f"k k{i}" if lit == "auto" else ""}"><rect x="10" y="1" width="{ROW_W - 20}" height="{ROW_H - 2}" rx="6" fill="#182c3d"/>'
+                 f'<path d="M23 9l8 4.5-8 4.5z" fill="{ACCENT}"/>' + words("#fff", ACCENT) + "</g>")
+    return slice_(ROW_H, body, f'{r["name"]}, {r["lang"] or "no code yet"}', slot_css(len(d["deck"])) if lit == "auto" else "")
 
 
 def sheet(parts):
@@ -280,105 +273,96 @@ def avatar(cx, cy, r, ring, width, data, cid):
             f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{ring}" stroke-width="{width}"/>')
 
 
-def liner(d):
-    o = [t(35, 84, NAME, 28, INK, 800)]
-    o += [t(35, 114 + i * 22, line, 15.5, SOFT) for i, line in enumerate(BIO)]
-    o += [t(35, 191, f'Malappuram · Amrita School of Computing · {d["followers"]} followers · {d["repos"]} repositories',
-            12, SOFT, 400, "m"), avatar(758, 122, 62, BLUE, 4, d["avatar"], "a")]
-    return card(218, "Liner notes", f"About {NAME}. " + " ".join(BIO), "".join(o))
-
-
-def genres(d):
-    top = d["langs"][0][1]
-    o = []
+def languages(d):
+    """One bar for all languages, then a legend on a three-column grid."""
+    total = sum(share for _, share in d["langs"])
+    x, o = LEFT, [f'<clipPath id="b"><rect x="{LEFT}" y="58" width="{RIGHT - LEFT}" height="10" rx="5"/></clipPath><g clip-path="url(#b)">']
+    for name, share in d["langs"]:
+        w = (RIGHT - LEFT) * share / total
+        o.append(f'<rect x="{x:.1f}" y="58" width="{max(w - 2, 1):.1f}" height="10" fill="{LANG[name][1]}"/>')
+        x += w
+    o.append("</g>")
+    col = (RIGHT - LEFT + 48) / 3
     for i, (name, share) in enumerate(d["langs"]):
-        y = 56 + i * 35
-        lit = max(1, round(24 * share / top))
-        o += [badge(35, y, name, 21), t(67, y + 16, name, 14.5, INK, 600),
-              t(819, y + 15, f"{share:.0%}", 13, SOFT, 400, "m", "end")]
-        o += [f'<rect x="{223 + k * 21.8:.1f}" y="{y + 1.5}" width="18" height="18" rx="2" '
-              f'fill="{LANG[name][1] if k < lit else CELL}"/>' for k in range(24)]
-    return card(56 + len(d["langs"]) * 35 + 14, "Genres", "Languages: " + ", ".join(f"{n} {s:.0%}" for n, s in d["langs"]), "".join(o))
+        x, y = LEFT + i % 3 * col, 100 + i // 3 * 28
+        o += [f'<circle cx="{x + 5:.1f}" cy="{y - 4.5}" r="5" fill="{LANG[name][1]}"/>', t(round(x + 20, 1), y, name, 13.5, TEXT),
+              t(round(x + col - 48, 1), y, f"{share:.0%}", 13, MUTE, 400, "s", "end")]
+    return card(100 + (len(d["langs"]) - 1) // 3 * 28 + 28, "Languages", "Languages: " + ", ".join(f"{n} {s:.0%}" for n, s in d["langs"]), "".join(o))
 
 
-def equalizer(d):
-    weeks = d["weeks"][-26:]
-    top = max(weeks) or 1
-    o = []
-    for i, n in enumerate(weeks):
-        h = 3 + 100 * n / top
-        fill = CELL if not n else NAVY if n > top * .6 else "#739dbf" if n > top * .25 else "#a5bfd6"
-        o.append(f'<rect x="{35 + i * 20.6:.1f}" y="{165 - h:.1f}" width="15" height="{h:.1f}" rx="1.5" fill="{fill}"/>')
-    for i, (k, v) in enumerate((("PLAYS THIS YEAR", str(d["total"])), ("LONGEST PLAY", f'{d["longest"]} days'),
-                                ("DAYS IN STUDIO", f'{d["active"]} days'))):
-        o += [t(620, 66 + i * 43, k, 10.5, SOFT, 400, "m", sp=1), t(620, 87 + i * 43, v, 19, INK, 800)]
-    o.append(f'<path d="M35 194.5H819" stroke="{RULE}"/>')
-    # contribution calendar, one column per week
-    ramp = [CELL, "#a5bfd6", "#739dbf", BLUE, "#1f4362"]
+def contributions(d):
+    o, x = [], RIGHT
+    for v, k, w in ((d["active"], "active days", 116), (d["longest"], "days best streak", 146), (d["total"], "in the last year", 0)):  # right to left
+        o.append(f'<text x="{x}" y="36" class="s" font-size="13" text-anchor="end" fill="{MUTE}">'
+                 f'<tspan font-weight="600" fill="{TEXT}">{v}</tspan> {k}</text>')
+        x -= w
+    ramp = ["#1a2029", "#1d3b54", "#2a5f8a", "#3f87bd", "#7dbcec"]
     cal = d["calendar"][-53:]
-    step, x0, y0, seen = 14.15, 70, 226, None
+    x0, y0, size, seen = LEFT + 36, 82, 11.4, None
+    step = (RIGHT - x0 - size) / (len(cal) - 1)  # the last week ends exactly on the right margin
     for c, week in enumerate(cal):
         month = date.fromisoformat(week[0]["date"]).strftime("%b")
         if month != seen and all(date.fromisoformat(w[0]["date"]).strftime("%b") == month for w in cal[c:c + 3]) and c < len(cal) - 2:
-            o.append(t(round(x0 + c * step, 1), 217, month, 10, SOFT, 400, "m"))
+            o.append(t(round(x0 + c * step, 1), 72, month, 11, MUTE))
         seen = month
         for day in week:
             n = day["contributionCount"]
             r = (date.fromisoformat(day["date"]).weekday() + 1) % 7
             lvl = 0 if not n else 1 if n < 3 else 2 if n < 6 else 3 if n < 12 else 4
-            o.append(f'<rect x="{x0 + c * step:.1f}" y="{y0 + r * step:.1f}" width="11.4" height="11.4" rx="2" fill="{ramp[lvl]}"/>')
-    o += [t(35, round(y0 + r * step + 9.5, 1), s, 10, SOFT, 400, "m") for r, s in ((1, "Mon"), (3, "Wed"), (5, "Fri"))]
-    o.append(t(708, 347, "Less", 10, SOFT, 400, "m", "end"))
-    o += [f'<rect x="{716 + i * 14.2:.1f}" y="338" width="11.4" height="11.4" rx="2" fill="{c}"/>' for i, c in enumerate(ramp)]
-    o.append(t(819, 347, "More", 10, SOFT, 400, "m", "end"))
-    return card(368, "Equalizer · Contributions", f"{d['total']} contributions in the last year, longest streak {d['longest']} days", "".join(o))
+            o.append(f'<rect x="{x0 + c * step:.1f}" y="{y0 + r * step:.1f}" width="{size}" height="{size}" rx="2.5" fill="{ramp[lvl]}"/>')
+    o += [t(LEFT, round(y0 + r * step + 9.5, 1), s, 11, MUTE) for r, s in ((1, "Mon"), (3, "Wed"), (5, "Fri"))]
+    return card(208, "Contributions", f"{d['total']} contributions in the last year, longest streak {d['longest']} days", "".join(o))
 
 
 def experience(_):
-    o, y, marks = [], 68, []
+    """A timeline: dates on the left, a line with one dot per entry, details on the right."""
+    rail, x, y, dots, o = 172, 204, 78, [], []
     for when, role, org, points in EXPERIENCE:
-        marks.append(y - 5)
-        o += [t(35, y, when, 12, NAVY, 700, "m"), t(200, y, role, 16, INK, 700), t(200, y + 21, org, 13.5, BLUE, 600)]
-        o += [t(200, y + 44 + i * 20, p, 13.5, SOFT) for i, p in enumerate(points)]
-        y += 44 + len(points) * 20 + 22
-    line = f'<path d="M174 {marks[0]}V{marks[-1]}" stroke="{CELL}" stroke-width="2"/>'
-    dots = "".join(f'<circle cx="174" cy="{m}" r="5" fill="{BLUE}" stroke="{CREAM}" stroke-width="3"/>' for m in marks)
-    return card(y - 20, "Session credits · Experience & education",
-                "; ".join(f"{r}, {g}, {w}" for w, r, g, _ in EXPERIENCE), line + dots + "".join(o))
+        dots.append(y - 5)
+        o += [t(LEFT, y, when, 13, MUTE), t(x, y, role, 15, TEXT, 600), t(x, y + 21, org, 13, ACCENT)]
+        o += [t(x, y + 45 + i * 19, p, 13, MUTE) for i, p in enumerate(points)]
+        y += 45 + len(points) * 19 + 20
+    marks = f'<path d="M{rail} {dots[0]}V{dots[-1]}" stroke="{EDGE}" stroke-width="2"/>' + "".join(
+        f'<circle cx="{rail}" cy="{c}" r="6.5" fill="{ACCENT}" stroke="{PANEL}" stroke-width="4"/>' for c in dots)
+    return card(y - 10, "Experience and education", "; ".join(f"{r}, {g}, {w}" for w, r, g, _ in EXPERIENCE), marks + "".join(o))
 
 
-def box(x, y, a, b="", fill="#f7f1e3", ink=INK, w=170, h=38):
+def box(x, y, a, b="", main=False, w=170, h=38):
     mid = y + h / 2
-    return (f'<rect x="{x + .5}" y="{y + .5}" width="{w}" height="{h}" rx="7" fill="{fill}" stroke="{NAVY if fill != "#f7f1e3" else "#c9bfa6"}"/>'
-            + t(x + w / 2, mid - 2 if b else mid + 5, fit(a, 24), 12.5, ink, 700, anchor="middle")
-            + (t(x + w / 2, mid + 12, fit(b, 26), 10, ink if ink != INK else SOFT, 400, "m", "middle") if b else ""))
+    fill, edge, ink, sub = (BLUE, BLUE, "#fff", "#dbe9f4") if main else ("#161b22", "#30363d", TEXT, MUTE)
+    return (f'<rect x="{x + .5}" y="{y + .5}" width="{w}" height="{h}" rx="7" fill="{fill}" stroke="{edge}"/>'
+            + t(x + w / 2, mid - 2 if b else mid + 5, fit(a, 24), 12.5, ink, 600, anchor="middle")
+            + (t(x + w / 2, mid + 12, fit(b, 28), 10.5, sub, anchor="middle") if b else ""))
+
+
+WIRE = "#56697d"
 
 
 def line(p, arrow=True):
-    return f'<path d="{p}" fill="none" stroke="{NAVY}" stroke-width="1.4"' + (' marker-end="url(#h)"' if arrow else "") + "/>"
+    return f'<path d="{p}" fill="none" stroke="{WIRE}" stroke-width="1.3"' + (' marker-end="url(#h)"' if arrow else "") + "/>"
 
 
 def note(x, y, s, anchor="middle"):
-    return t(x, y, s, 10, SOFT, 400, "m", anchor)
+    return t(x, y, s, 11, MUTE, anchor=anchor)
 
 
 def draw(top, low, link, back=None, reverse=False):
     """Two lanes on a four-column grid. The main box reads from, or writes to, the store below it."""
-    xs, w, h = (35, 239, 443, 649), 170, 38
+    xs, w, h = (32, 238, 445, 651), 170, 38
     A, B, C, D = xs
     rows = lambda n, mid: [mid + (k - (n - 1) / 2) * 50 for k in range(n)]  # box centres
     name, first, second, hub, outs = top
-    o = [t(35, 62, name, 11, BLUE, 700, "m", sp=1.5), line(f"M{A + w} 149H{B}"), line(f"M{B + w} 149H{C}")]
+    o = [t(LEFT, 78, name.capitalize(), 12, ACCENT, 600), line(f"M{A + w} 149H{B}"), line(f"M{B + w} 149H{C}")]
     ys = rows(len(outs), 149)
     o += [line(f"M{C + w} 149H{D}" if y == 149 else f"M{C + w} 149H{D - 18}V{y}H{D}") for y in ys]
     if back:
         o += [line(f"M{D + 85} {ys[0] - 19}V66H{B + 85}V130"), note((B + D) / 2 + 85, 59, back)]
-    o += [box(A, 130, *first), box(B, 130, *second), box(C, 130, *hub, BLUE, "#fff")]
+    o += [box(A, 130, *first), box(B, 130, *second), box(C, 130, *hub, main=True)]
     o += [box(D, y - 19, *b) for y, b in zip(ys, outs)]
 
     lane, cols, store = low
     at = xs[:3] if len(cols) == 3 else (B, C)[-len(cols):]
-    o += [t(35, 279, lane, 11, BLUE, 700, "m", sp=1.5),
+    o += [t(LEFT, 290, lane.capitalize(), 12, ACCENT, 600),
           line(f"M{C + 85} 168V248H{D + 85}V322"), note(C + 95, 241, link, "start")]
     stops = [(x, rows(len(c), 359)) for x, c in zip(at, cols)] + [(D, [359])]
     for (x1, y1), (x2, y2) in zip(stops, stops[1:]):
@@ -392,9 +376,9 @@ def draw(top, low, link, back=None, reverse=False):
             o += [line(f"M{x1 + w} {y}H{spine}", False) for y in y1] + [line(f"M{spine} {y}H{x2}") for y in y2]
     for (x, ys), col in zip(stops, cols):
         o += [box(x, y - 19, *b) for y, b in zip(ys, col)]
-    o += [f'<path d="M{D} 334V386a85 11 0 0 0 170 0V334" fill="{BLUE}" stroke="{NAVY}"/>'
-          f'<ellipse cx="{D + 85}" cy="334" rx="85" ry="11" fill="#5b8fba" stroke="{NAVY}"/>',
-          t(D + 85, 368, fit(store[0], 24), 12.5, "#fff", 700, anchor="middle"), t(D + 85, 384, fit(store[1], 26), 10, "#fff", 400, "m", "middle")]
+    o += [f'<path d="M{D} 334V386a85 11 0 0 0 170 0V334" fill="{BLUE}" stroke="{BLUE}"/>'
+          f'<ellipse cx="{D + 85}" cy="334" rx="85" ry="11" fill="#5b8fba" stroke="{BLUE}"/>',
+          t(D + 85, 368, fit(store[0], 24), 12.5, "#fff", 600, anchor="middle"), t(D + 85, 384, fit(store[1], 28), 10.5, "#dbe9f4", anchor="middle")]
     return "".join(o)
 
 
@@ -411,15 +395,15 @@ def auto_diagram(r):
 
 def slide(d, i):
     r, n = d["deck"][i], len(d["deck"])
-    return (t(35, 21, f'NOW PLAYING · HOW {fit(r["name"], 40).upper()} WORKS', 11.5, "#fff", 700, "m", sp=1)
-            + t(819, 21, f"{i + 1:02d}/{n:02d}", 11.5, "#fff", 700, "m", "end", 1) + draw(**(DIAGRAMS.get(r["name"]) or auto_diagram(r))))
+    return (title(f'How {fit(r["name"], 40)} works') + t(RIGHT, 36, f"{i + 1:02d}/{n:02d}", 12, MUTE, 400, "m", "end")
+            + draw(**(DIAGRAMS.get(r["name"]) or auto_diagram(r))))
 
 
 def diagram(d, only=None):
     """All projects in turn, or one of them standing still after previous / next."""
     n = len(d["deck"])
     arrow = ('<defs><marker id="h" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">'
-             f'<path d="M0 0L8 4L0 8z" fill="{NAVY}"/></marker></defs>')
+             f'<path d="M0 0L8 4L0 8z" fill="{WIRE}"/></marker></defs>')
     if only is not None:
         return card(452, "", f'How {d["deck"][only]["name"]} works', arrow + slide(d, only))
     body = "".join(f'<g class="k k{i}">{slide(d, i)}</g>' for i in range(n))
@@ -488,7 +472,7 @@ def fetch():
 def build(d):
     """Returns {file name: content} for every generated image."""
     n = len(d["deck"])
-    files = {"cassette": cassette(d), "tracklist": slice_(HEAD_H, t(14, 19, "TRACKLIST", 11.5, "#3fb950", 400, "m", sp=1.2), "Tracklist", corners="top"),
+    files = {"cassette": cassette(d), "tracklist": slice_(HEAD_H, title("Projects", 22, 26), "Projects", corners="top"),
              "tracklist-end": slice_(PANEL_H - HEAD_H - ROW_H * n, "", "", corners="bottom"), "diagram": diagram(d)}
     files.update(gap=svg(1, "", "", "", 1000), room=svg(60, "", "", "", 1))  # invisible spacers
     files.update({kind: strip(kind) for kind in STRIP})
@@ -496,7 +480,7 @@ def build(d):
     playing = {f"track-{i + 1:02d}": track_row(d, i, "auto") for i in range(n)}
     files["mixtape"] = sheet({**{k: files[k] for k in ("cassette", "diagram")}, **playing})
     files.update(rows)
-    files.update({"wave": wave(d), "liner-notes": liner(d), "experience": experience(d), "equalizer": equalizer(d), "genres": genres(d)})
+    files.update({"wave": wave(d), "experience": experience(d), "contributions": contributions(d), "languages": languages(d)})
     for i in range(n):
         files.update({f"track-{i + 1:02d}-on": track_row(d, i, "on"), f"cassette-{i + 1:02d}": cassette(d, i), f"diagram-{i + 1:02d}": diagram(d, i)})
     return {f"{k}.svg": v for k, v in files.items()}
@@ -507,10 +491,9 @@ SHEET = f"https://raw.githubusercontent.com/{USER}/{USER}/main/assets/mixtape.sv
 # Only Chromium knows this query, and only Chromium shapes unequal parts of one file correctly. Other browsers get
 # the separate cassette and diagram. Never put <picture> inside a link: GitHub moves the image out of the link.
 CHROMIUM = "(device-posture)"
-STILL = [("wave", "Equalizer: 52 weeks of contributions"), ("liner-notes", f"Liner notes: {NAME}, {' '.join(BIO)}"),
+STILL = [("wave", "Equalizer: 52 weeks of contributions"),
          ("experience", "Experience and education: " + "; ".join(f"{e[1]}, {e[2]}, {e[0]}" for e in EXPERIENCE)),
-         ("equalizer", "Weekly contributions and contribution calendar for the last year"),
-         ("genres", "Genres: most used languages across my repositories")]
+         ("contributions", "Contribution calendar for the last year"), ("languages", "Most used languages across my repositories")]
 
 
 def panel(d, i=None):
@@ -547,7 +530,7 @@ def panel(d, i=None):
     how = "How each project works, in turn" if i is None else f"How {d['deck'][i]['name']} works"
     # following previous / next scrolls to the id; the space below it is what GitHub's sticky bar covers
     start = "" if i is None else f'<div id="track{held}"><img width="1" src="assets/room.svg" alt=""></div>\n'
-    return (start + '<div>' + img("tracklist", f"{ROW_PC}%", "Tracklist", 'align="right" ') + rows
+    return (start + '<div>' + img("tracklist", f"{ROW_PC}%", "Projects", 'align="right" ') + rows
             + img("tracklist-end", f"{ROW_PC}%", "", 'align="right" ') + "</div>\n<p>" + tape + "</p>\n"
             + "".join(f"<p>{img(name, W, alt)}</p>\n" for name, alt in STILL) + f'<p>{moving("diagram", more, W, how)}</p>')
 
