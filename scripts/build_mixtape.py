@@ -10,6 +10,7 @@ Deleted, private or renamed ones are dropped or renamed. A repository without an
 entry in DIAGRAMS gets a diagram drawn from its real folders and languages.
 """
 import base64
+import hashlib
 import json
 import os
 import re
@@ -197,14 +198,14 @@ def tape_slice(cut, body, label="", css=""):
     return svg(cut[1], label, body, css, 416, 0, cut[0])
 
 
-def label(d):
-    """The paper label and the reels. A reel looks the same every 60 degrees. It moves five times a second, as does
-    the progress bar: every step makes the browser repaint, and 60 a second made slower computers lag."""
+def label(d, year=None):
+    """The paper label and the reels. A reel looks the same every 60 degrees. The page shows this as an animated
+    picture (see reels), because browsers repaint the page for every step of a moving SVG but not for a moving WebP."""
     o = [SHELL, '<clipPath id="l"><rect x="29" y="25" width="358" height="142" rx="7"/></clipPath>'
          f'<g clip-path="url(#l)"><rect x="29" y="25" width="358" height="142" fill="{CREAM}"/>'
          f'<rect x="29" y="25" width="358" height="25" fill="{BLUE}"/></g>',
          t(45, 42, "SIDE A · MIXTAPE", 11.5, "#fff", 700, "m", sp=1),
-         t(45, 81, NAME, 23, INK, 800), t(45, 104, f'Selected projects, {date.today().year}', 14, SOFT),
+         t(45, 81, NAME, 23, INK, 800), t(45, 104, f'Selected projects, {year or date.today().year}', 14, SOFT),
          avatar(346, 82, 26, "#fff", 3, d["avatar"], "a"),
          '<rect x="87" y="115" width="243" height="45" rx="22.5" fill="#14151b"/>'
          '<path d="M116 154 L300 155" stroke="#3b2620" stroke-width="2.5"/>']
@@ -216,11 +217,17 @@ def label(d):
                       "@keyframes r{to{transform:rotate(60deg)}}.reel{animation:r 3s steps(15) infinite}")
 
 
+def reels(d, year=None):
+    """Name of the animated picture of label(d), made by scripts/render_reels.py. The name depends on what the label
+    shows, so after a new photo the file is missing and the README uses label.svg until it is made again."""
+    return f"reels-{hashlib.sha256(label(d, year).encode()).hexdigest()[:10]}.webp"
+
+
 def progress():
     return tape_slice(BAR, SHELL + '<rect x="39" y="229" width="338" height="4" rx="2" fill="#3a3d4d"/>'
                       f'<rect class="prog" x="39" y="229" width="338" height="4" rx="2" fill="{BLUE}"/>', "",
                       "@keyframes p{from{transform:scaleX(0)}}.prog{transform-box:fill-box;transform-origin:left;"
-                      f"animation:p {SLOT}s steps({SLOT * 5}) infinite}}")
+                      f"animation:p {SLOT}s steps({SLOT * 12}) infinite}}")
 
 
 def songs(d):
@@ -557,6 +564,10 @@ def panel(d, k):
                 + img(name, f"{TAPE_PC * STRIP[name][1] / 416:.4f}%", alt, 'align="top" ') + "</a>")
 
     side = f"{TAPE_PC * 160 / 416:.4f}%"
+    still = img("label", f"{TAPE_PC}%", "Cassette", 'align="top" ')
+    moving_label = img("", f"{TAPE_PC}%", "Cassette", 'align="top" ', f"assets/{reels(d)}")
+    tape_label = (f'<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/label.svg">{moving_label}</picture>'
+                  if (OUT / reels(d)).exists() else still)
     rows = "".join(f'<a href="https://github.com/{r["full"]}">'
                    + img("", f"{ROW_PC}%", f"{j + 1:02d} {r['name']}", 'align="right" ', f"{SHEET}#row-{j + 1:02d}-{k + 1:02d}")
                    + "</a>" for j, r in enumerate(d["deck"]))
@@ -565,7 +576,7 @@ def panel(d, k):
     # tracks that follow it take no space.
     return (f'<div id="track-{k + 1:02d}">' + img("tracklist", f"{ROW_PC}%", "Projects", 'align="right" ') + rows
             + img("tracklist-end", f"{ROW_PC}%", "", 'align="right" ') + "</div>\n<p>"
-            + img("label", f"{TAPE_PC}%", "Cassette", 'align="top" ') + "<br>\n"
+            + tape_label + "<br>\n"
             + moving("song", f"{TAPE_PC}%", "Now playing", 'align="top" ') + "<br>\n"
             + img("bar", f"{TAPE_PC}%", "", 'align="top" ') + "<br>\n"
             + img("deck-left", side, "", 'align="top" ') + key("prev", -1, "Previous track")
