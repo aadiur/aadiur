@@ -162,7 +162,8 @@ def slot_css(n):
     if n < 2:
         return ".k0{opacity:1}"
     share = 100 / n
-    css = (f"@keyframes s{{0%{{opacity:0}}.4%,{share:.3f}%{{opacity:1}}{share + .4:.3f}%,100%{{opacity:0}}}}"
+    # each fade ends exactly on the slot boundary, so the very first frame shows track 01 and nothing else
+    css = (f"@keyframes s{{0%,{share - .4:.3f}%,100%{{opacity:1}}{share:.3f}%,99.6%{{opacity:0}}}}"
            f".k{{opacity:0;animation:s {n * SLOT}s linear infinite}}.k0{{opacity:1}}")
     return css + "".join(f".k{i}{{animation-delay:{-((n - i) % n) * SLOT}s}}" for i in range(n))
 
