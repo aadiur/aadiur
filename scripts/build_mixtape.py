@@ -141,9 +141,9 @@ def fit(s, n):
     return s if len(s) <= n else s[:n - 1].rstrip() + "…"
 
 
-def svg(h, label, body, css="", w=W):
+def svg(h, label, body, css="", w=W, x=0, y=0):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{w}" '
-            f'height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(label, quote=True)}">'
+            f'height="{h}" viewBox="{x} {y} {w} {h}" preserveAspectRatio="none" role="img" aria-label="{escape(label, quote=True)}">'
             f'<style>.s{{font-family:{SANS}}}.m{{font-family:{MONO}}}{css}'
             f'@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>{body}</svg>')
 
@@ -167,11 +167,27 @@ def slot_css(n):
     return css + "".join(f".k{i}{{animation-delay:{-((n - i) % n) * SLOT}s}}" for i in range(n))
 
 
+SHELL = ('<rect width="416" height="270" rx="16" fill="#1d1f29"/>'
+         '<rect x="7" y="7" width="402" height="256" rx="11" fill="#21232e" stroke="#3a3d4d"/>')
+TAPE_H = 237  # the cassette is cut here; the strip below holds the round buttons
+STRIP = {"deck-left": (0, 160), "prev": (160, 48), "next": (208, 48), "deck-right": (256, 160)}  # x, width
+
+
+def strip(kind):
+    """One piece of the cassette's bottom edge. Pieces touch, so together they look like one cassette."""
+    x, w = STRIP[kind]
+    dots = "".join(f'<circle cx="{c}" cy="250" r="5.5" fill="#15161d"/>' for c in (68, 348))
+    keys = "".join(f'<circle cx="{c}" cy="249.5" r="11.5" fill="#2b2e3b" stroke="#4a4e61"/>' for c in (184, 232))
+    icons = ('<g fill="#f0f6fc"><path d="M188 245v9l-6.5-4.5zM179.5 245h1.8v9h-1.8z"/>'
+             '<path d="M228 245v9l6.5-4.5zM234.7 245h1.8v9h-1.8z"/></g>')
+    label = {"prev": "Previous track", "next": "Next track"}.get(kind, "")
+    return svg(270 - TAPE_H, label, SHELL + dots + keys + icons, "", w, x, TAPE_H)
+
+
 def cassette(d, only=None):
     """Plays every track in turn, or stays on one of them for its track page."""
     deck = d["deck"]
-    o = ['<rect width="416" height="270" rx="16" fill="#1d1f29"/>',
-         '<rect x="7" y="7" width="402" height="256" rx="11" fill="#21232e" stroke="#3a3d4d"/>',
+    o = [SHELL,
          f'<clipPath id="l"><rect x="29" y="25" width="358" height="145" rx="7"/></clipPath>'
          f'<g clip-path="url(#l)"><rect x="29" y="25" width="358" height="145" fill="{CREAM}"/>'
          f'<rect x="29" y="25" width="358" height="25" fill="{BLUE}"/></g>',
@@ -195,15 +211,17 @@ def cassette(d, only=None):
                  + t(64, 42, f"SIDE A · {lang.upper()}", 11.5, "#fff", 700, "m", sp=1)
                  + t(39, 219, fit(r["name"], 30), 15, "#fff", 700)
                  + t(377, 219, f'{i + 1:02d}/{len(deck):02d}  ★ {r["stars"]}', 11, "#9aa0ac", 400, "m", "end") + "</g>")
-    o += [f'<circle cx="{x}" cy="250" r="5.5" fill="#15161d"/>' for x in (68, 165, 262, 359)]
     css = ("@keyframes r{to{transform:rotate(360deg)}}.reel{animation:r 5s linear infinite}"
            "@keyframes p{from{transform:scaleX(0)}}.prog{transform-box:fill-box;transform-origin:left;"
            f"animation:p {SLOT}s linear infinite}}") + slot_css(len(deck))
-    return svg(270, "Cassette playing " + ", ".join(r["name"] for r in deck), "".join(o), css, 416)
+    return svg(TAPE_H, "Cassette playing " + ", ".join(r["name"] for r in deck), "".join(o), css, 416)
 
 
-ROW_W, ROW_H, HEAD_H = 360, 31, 34
-PANEL_H = 297  # just taller than the cassette beside it, which keeps the buttons under the cassette
+# Widths in README.md, in percent. A row plus the cassette fit side by side, but two rows never do, at any
+# screen size (GitHub adds 20px beside each row). That is what keeps the rows in one column.
+TAPE_PC, ROW_PC = 44, 48.5
+ROW_W, ROW_H, HEAD_H = 448, 28, 29
+PANEL_H = 264  # as tall as the cassette beside it
 
 
 def slice_(h, body, label, css="", corners=""):
@@ -216,17 +234,10 @@ def slice_(h, body, label, css="", corners=""):
 
 
 def track_row(d, i):
-    r, n = d["deck"][i], len(d["deck"])
-    known = r["lang"] in LANG
-    bars = "".join(f'<rect class="eq" style="animation-delay:{k * -.35}s" x="{8 + k * 4}" y="9" width="3" height="12" fill="#4f93cc"/>'
-                   for k in range(3))
-    body = (f'<g class="k k{i}"><rect x="2" y="1" width="{ROW_W - 4}" height="{ROW_H - 2}" rx="6" fill="#1b2a3a"/>{bars}</g>'
-            + t(26, 20.5, f"{i + 1:02d}", 11, "#8b949e", 400, "m") + badge(54, 6.5, r["lang"])
-            + t(80 if known else 54, 21, fit(r["name"], 27), 15, "#f0f6fc", 600)
-            + t(ROW_W - 12, 20.5, f'★ {r["stars"]}', 11.5, "#8b949e", 400, "m", "end"))
-    css = ("@keyframes e{50%{transform:scaleY(.3)}}.eq{transform-box:fill-box;transform-origin:bottom;"
-           "animation:e 1s ease-in-out infinite}") + slot_css(n)
-    return slice_(ROW_H, body, f'{r["name"]}, {r["stars"]} stars', css)
+    r = d["deck"][i]
+    return slice_(ROW_H, t(14, 19, f"{i + 1:02d}", 11, "#8b949e", 400, "m") + badge(42, 5, r["lang"])
+                  + t(68 if r["lang"] in LANG else 42, 19.5, fit(r["name"], 28), 15, "#f0f6fc", 600)
+                  + t(ROW_W - 12, 19, f'★ {r["stars"]}', 11.5, "#8b949e", 400, "m", "end"), f'{r["name"]}, {r["stars"]} stars')
 
 
 def wave(d):
@@ -394,16 +405,6 @@ def diagram(d, only=None):
     return card(452, "", "How each project works: " + ", ".join(r["name"] for r in d["deck"]), arrow + body, slot_css(n))
 
 
-def button(kind):
-    """Player button for the previous or next track."""
-    back = kind == "prev"
-    icon = '<path d="M{0} 26l-9 6 9 6zM{1} 26h2.5v12h-2.5z"/>' if back else '<path d="M{0} 26l9 6 -9 6zM{1} 26h2.5v12h-2.5z"/>'
-    icon = icon.format(*((66, 53) if back else (131, 142)))
-    text = t(76, 36, "PREVIOUS", 12, "#f0f6fc", 700, "m", sp=1) if back else t(121, 36, "NEXT", 12, "#f0f6fc", 700, "m", "end", 1)
-    return svg(54, "Previous track" if back else "Next track",
-               f'<rect x=".5" y="10.5" width="197" height="43" rx="10" fill="#21232e" stroke="#3a3d4d"/><g fill="#4f93cc">{icon}</g>{text}', "", 198)
-
-
 # ── DATA ─────────────────────────────────────────────────────────────────────
 REPO = ("nameWithOwner name isPrivate isFork createdAt description stargazerCount primaryLanguage{name} "
         "languages(first:20,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}} "
@@ -465,46 +466,48 @@ def fetch():
 
 def build(d):
     """Returns {file name: content} for every generated image."""
-    files = {"cassette": cassette(d), "tracklist": slice_(HEAD_H, t(26, 23, "TRACKLIST", 11.5, "#3fb950", 400, "m", sp=1.2), "Tracklist", corners="top"),
+    files = {"cassette": cassette(d), "tracklist": slice_(HEAD_H, t(14, 19, "TRACKLIST", 11.5, "#3fb950", 400, "m", sp=1.2), "Tracklist", corners="top"),
              "tracklist-end": slice_(PANEL_H - HEAD_H - ROW_H * len(d["deck"]), "", "", corners="bottom"),
              "wave": wave(d), "liner-notes": liner(d), "experience": experience(d), "equalizer": equalizer(d),
-             "genres": genres(d), "diagram": diagram(d), "prev": button("prev"), "next": button("next")}
+             "genres": genres(d), "diagram": diagram(d)}
+    files.update({kind: strip(kind) for kind in STRIP})
     for i in range(len(d["deck"])):
         files.update({f"track-{i + 1:02d}": track_row(d, i), f"cassette-{i + 1:02d}": cassette(d, i), f"diagram-{i + 1:02d}": diagram(d, i)})
     return {f"{k}.svg": v for k, v in files.items()}
 
 
-def controls(n, i, folder, assets):
-    """Linked previous / next buttons around track i, wrapping at both ends."""
-    return "".join(f'<a href="{folder}{(i + step) % n + 1:02d}.md"><img {{0}} src="{assets}{kind}.svg" alt="{alt}"></a>\n'
-                   for step, kind, alt in ((-1, "prev", "Previous track"), (1, "next", "Next track")))
+def tape(n, i, image, tracks, assets, size):
+    """The cassette as touching images, so its round buttons can be links. No spaces allowed between them."""
+    def img(name, w, alt=""):
+        return f'<img align="top" width="{size * w / 416:.4f}%" src="{assets}{name}.svg" alt="{alt}">'
+    def key(name, step, alt):
+        return f'<a href="{tracks}{(i + step) % n + 1:02d}.md">{img(name, STRIP[name][1], alt)}</a>'
+    return (img(image, 416, "Cassette: now playing") + "<br>" + img("deck-left", 160) + key("prev", -1, "Previous track")
+            + key("next", 1, "Next track") + img("deck-right", 160))
 
 
 def deck_block(d):
-    """Cassette on the left, linked tracklist on the right, buttons under the cassette."""
-    rows = "".join(f'<a href="https://github.com/{r["full"]}"><img align="right" width="38%" src="assets/track-{i + 1:02d}.svg" '
+    """Cassette on the left, linked tracklist on the right."""
+    rows = "".join(f'<a href="https://github.com/{r["full"]}"><img align="right" width="{ROW_PC}%" src="assets/track-{i + 1:02d}.svg" '
                    f'alt="{i + 1:02d} {escape(r["name"])}"></a>\n' for i, r in enumerate(d["deck"]))
-    return (f'<p>\n<img align="left" width="48%" src="assets/cassette.svg" alt="Cassette: now playing">\n'
-            f'<img align="right" width="38%" src="assets/tracklist.svg" alt="Tracklist">\n{rows}<img align="right" width="38%" src="assets/tracklist-end.svg" alt="">\n'
-            + controls(len(d["deck"]), 0, "tracks/", "assets/").format('align="left" width="22.8%"') + '</p>\n<br clear="all">')
+    return (f'<p>\n<img align="right" width="{ROW_PC}%" src="assets/tracklist.svg" alt="Tracklist">\n{rows}'
+            f'<img align="right" width="{ROW_PC}%" src="assets/tracklist-end.svg" alt="">\n'
+            + tape(len(d["deck"]), 0, "cassette", "tracks/", "assets/", TAPE_PC) + '\n</p>\n<br clear="all">')
 
 
 def track_page(d, i):
     """tracks/NN.md: one project on its own, where previous / next step through the tape."""
-    r, n = d["deck"][i], len(d["deck"])
-    return (f'<p align="center">\n<img width="48%" src="../assets/cassette-{i + 1:02d}.svg" alt="Now playing: {escape(r["name"])}"><br>\n'
-            + controls(n, i, "", "../assets/").format('width="22.8%"') + "</p>\n\n"
+    r = d["deck"][i]
+    return (f'<p align="center">{tape(len(d["deck"]), i, f"cassette-{i + 1:02d}", "", "../assets/", 48)}</p>\n\n'
             f'<img src="../assets/diagram-{i + 1:02d}.svg" width="854" alt="How {escape(r["name"])} works"/>\n\n'
             f'[Open {r["name"]}](https://github.com/{r["full"]}) · [Back to the full mixtape](https://github.com/{USER})\n')
 
 
 def readme(text, d):
-    """Rewrites the parts of README.md between the generated-content markers."""
-    buttons = controls(len(d["deck"]), 0, "tracks/", "assets/").format('width="22.8%"')
-    for mark, block in (("tracklist", deck_block(d)), ("buttons", f'<p align="center">\n{buttons}</p>')):
-        text, n = re.subn(rf"(<!-- {mark}:start -->\n).*?(\n<!-- {mark}:end -->)", lambda m: m[1] + block + m[2], text, flags=re.S)
-        if n != 1:
-            raise SystemExit(f"README.md needs one pair of {mark}:start / {mark}:end markers")
+    """Rewrites the part of README.md between the tracklist markers."""
+    text, n = re.subn(r"(<!-- tracklist:start -->\n).*?(\n<!-- tracklist:end -->)", lambda m: m[1] + deck_block(d) + m[2], text, flags=re.S)
+    if n != 1:
+        raise SystemExit("README.md needs one pair of tracklist:start / tracklist:end markers")
     return text
 
 
