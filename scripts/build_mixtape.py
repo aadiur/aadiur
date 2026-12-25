@@ -274,41 +274,59 @@ def track_row(r, i):
     def words(name, side):
         return t(52, 18.5, fit(r["name"], 28), 14.5, name, 600) + t(ROW_W - 22, 18.5, r["lang"] or "", 12, side, 400, "s", "end")
 
-    return (slice_(ROW_H, t(22, 18.5, f"{i + 1:02d}", 11, MUTE, 400, "m") + words(TEXT, MUTE)),
+    return (t(22, 18.5, f"{i + 1:02d}", 11, MUTE, 400, "m") + words(TEXT, MUTE),
             f'<rect x="10" y="1" width="{ROW_W - 20}" height="{ROW_H - 2}" rx="6" fill="#182c3d"/>'
             f'<path d="M23 9l8 4.5-8 4.5z" fill="{ACCENT}"/>' + words("#fff", ACCENT))
 
 
-def sheet(d):
-    """Every moving part in one file, because browsers run one clock per file: the cassette, the highlighted row and
-    the diagram can never disagree. It is a film strip with one frame per track, which jumps up by a frame when the
-    next track starts. Every shift looks at the strip through its own window (a <view>), one frame further down, so
-    previous / next only switch to another window and everything keeps playing. One moving strip is also far lighter
-    than fading each part. Safari shapes every part like the outer viewBox, so that one has the shape of a row, the
-    only part Safari takes from here."""
+def film(d, pitch, still, frame, windows, w, h, behind=""):
+    """A film strip with one frame per track, which jumps up by a frame when the next track starts. Every shift looks
+    at the strip through its own windows (<view>s), one frame further down, so previous / next only switch to another
+    window and everything keeps playing. One moving strip is also far lighter than fading each part. What never
+    changes (still) stands behind the strip, once per window."""
     n = len(d["deck"])
-    names = songs(d)
-    rows = [track_row(r, j) for j, r in enumerate(d["deck"])]
-    row_y = [j * (ROW_H + 8) for j in range(n)]
-    pitch, at_rows, at_map = MAP_H + 8, 416 + 8, 416 + ROW_W + 16
+    defs = f'<g id="b">{still}</g>' + "".join(f'<g id="f{j}">{frame(j)}</g>' for j in range(n))
+    strip_ = "".join(f'<use href="#f{f % n}" y="{f * pitch}"/>' for f in range(2 * n - 1))
+    behind += "".join(f'<use href="#b" y="{k * pitch}"/>' for k in range(n))
+    views = "".join(f'<view id="{name}-{k + 1:02d}" viewBox="{x} {y + k * pitch} {vw} {vh}"/>'
+                    for k in range(n) for name, x, y, vw, vh in windows)
+    css = (f"@keyframes f{{to{{transform:translateY({-n * pitch}px)}}}}.film{{animation:f {n * SLOT}s steps({n}) infinite}}" if n > 1 else "")
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}"><style>.s{{font-family:{SANS}}}.m{{font-family:{MONO}}}{css}'
+            f'@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style><defs>{ARROW}{defs}</defs>{views}'
+            f'{behind}<g class="film">{strip_}</g></svg>')
 
-    def put(x, y, inner):
+
+def sheet(d):
+    """The cassette's track name and the project list in one file, because browsers run one clock per file: the two
+    can never disagree. Keep it small: Firefox reads the whole file again for each row of each shift, 64 times. Safari
+    shapes every part like the outer viewBox, so that one has the shape of a row, the only part Safari takes from here."""
+    names, rows = songs(d), [track_row(r, j) for j, r in enumerate(d["deck"])]
+    x, ys = 416 + 8, [j * (ROW_H + 8) for j in range(len(rows))]
+
+    def put(y, inner):
         return f'<g transform="translate({x} {y})">{inner}</g>'
 
-    still = NOW + "".join(put(at_rows, y, plain) for y, (plain, _) in zip(row_y, rows)) + put(at_map, 0, card_body(""))
-    defs = [f'<g id="b">{still}</g>'] + [
-        f'<g id="f{j}"><use href="#b"/>{names[j]}{put(at_rows, row_y[j], rows[j][1])}{put(at_map, 0, slide(d, j))}</g>' for j in range(n)]
-    strip_ = "".join(f'<use href="#f{f % n}" y="{f * pitch}"/>' for f in range(2 * n - 1))
-    views = ""
-    for k in range(n):
-        for name, x, y, w, h in [("song", 0, SONG[0], 416, SONG[1]), ("diagram", at_map, 0, W, MAP_H)] + [
-                (f"row-{j + 1:02d}", at_rows, y, ROW_W, ROW_H) for j, y in enumerate(row_y)]:
-            views += f'<view id="{name}-{k + 1:02d}" viewBox="{x} {y + k * pitch} {w} {h}"/>'
-    css = (f"@keyframes f{{to{{transform:translateY({-n * pitch}px)}}}}.film{{animation:f {n * SLOT}s steps({n}) infinite}}" if n > 1 else "")
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
-            f'viewBox="0 0 {ROW_W} {ROW_H}"><style>.s{{font-family:{SANS}}}.m{{font-family:{MONO}}}{css}'
-            f'@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style><defs>{ARROW}{"".join(defs)}</defs>{views}'
-            f'<g class="film">{strip_}</g></svg>')
+    pitch = max(SONG[0] + SONG[1], ys[-1] + ROW_H) + 8
+    return film(d, pitch, NOW + "".join(put(y, plain) for y, (plain, _) in zip(ys, rows)),
+                lambda j: names[j] + put(ys[j], rows[j][1]),
+                [("song", 0, SONG[0], 416, SONG[1])] + [(f"row-{j + 1:02d}", x, y, ROW_W, ROW_H) for j, y in enumerate(ys)], ROW_W, ROW_H,
+                put(0, slice_(2 * len(rows) * pitch)))
+
+
+def list_end(d):
+    """The bottom edge of the project list: (height, drawing)."""
+    h = PANEL_H - HEAD_H - ROW_H * len(d["deck"])
+    return h, slice_(h, "", "bottom")
+
+
+def diagrams(d):
+    """The diagram's own film strip, for Chromium. It is much bigger than the rest, so it has its own file. Chromium
+    starts a file's clock when part of it first comes on screen. So the bottom edge of the project list is in here too:
+    it starts this file together with the cassette, and not whenever somebody scrolls down to the diagram."""
+    h, edge = list_end(d)
+    return film(d, MAP_H + 8, card_body(""), lambda j: slide(d, j),
+                [("diagram", 0, 0, W, MAP_H), ("list-end", W + 16, 0, ROW_W, h)], W, MAP_H,
+                "".join(f'<g transform="translate({W + 16} {k * (MAP_H + 8)})">{edge}</g>' for k in range(len(d["deck"]))))
 
 
 def wave(d):
@@ -528,9 +546,9 @@ def fetch():
 def build(d):
     """Returns {file name: content} for every generated image."""
     n = len(d["deck"])
-    end = PANEL_H - HEAD_H - ROW_H * n
-    files = {"player": sheet(d), "tracklist": svg(HEAD_H, "Projects", slice_(HEAD_H, title("Projects", 22, 26), "top"), "", ROW_W),
-             "label": label(d), "bar": progress(), "tracklist-end": svg(end, "", slice_(end, "", "bottom"), "", ROW_W)}
+    end, edge = list_end(d)
+    files = {"player": sheet(d), "diagrams": diagrams(d), "tracklist": svg(HEAD_H, "Projects", slice_(HEAD_H, title("Projects", 22, 26), "top"), "", ROW_W),
+             "label": label(d), "bar": progress(), "tracklist-end": svg(end, "", edge, "", ROW_W)}
     files.update({kind: strip(kind) for kind in STRIP})
     files.update({"wave": wave(d), "experience": experience(d), "contributions": contributions(d), "languages": languages(d)})
     for k in range(n):
@@ -538,8 +556,9 @@ def build(d):
     return {f"{k}.svg": v for k, v in files.items()}
 
 
-# The shared file. Its address must be identical everywhere, or the browser starts a second clock for it.
+# The shared files. Their addresses must be identical everywhere, or the browser starts a second clock for them.
 SHEET = f"https://raw.githubusercontent.com/{USER}/{USER}/main/assets/player.svg"
+MAPS = SHEET.replace("player", "diagrams")
 # Only Chromium knows this query, and only Chromium shapes unequal parts of one file correctly. Other browsers get
 # the separate cassette and diagram. Never put <picture> inside a link: GitHub moves the image out of the link.
 CHROMIUM = "(device-posture)"
@@ -555,9 +574,11 @@ def panel(d, k):
     def img(name, width, alt="", more="", src=""):
         return f'<img {more}width="{width}" src="{src or f"assets/{name}.svg"}" alt="{escape(alt, quote=True)}">'
 
-    def moving(name, *args):
-        name += f"-{k + 1:02d}"
-        return f'<picture><source media="{CHROMIUM}" srcset="{SHEET}#{name}">{img(name, *args)}</picture>'
+    def shared(sheet_, part, fallback):
+        return f'<picture><source media="{CHROMIUM}" srcset="{sheet_}#{part}-{k + 1:02d}">{fallback}</picture>'
+
+    def moving(name, sheet_, *args):
+        return shared(sheet_, name, img(f"{name}-{k + 1:02d}", *args))
 
     def key(name, step, alt):
         return (f'<a href="#user-content-track-{(k + step) % n + 1:02d}">'
@@ -575,14 +596,14 @@ def panel(d, k):
     # own without line breaks, or Safari pushes the cassette below them. The diagram floats (align), so the closed
     # tracks that follow it take no space.
     return (f'<div id="track-{k + 1:02d}">' + img("tracklist", f"{ROW_PC}%", "Projects", 'align="right" ') + rows
-            + img("tracklist-end", f"{ROW_PC}%", "", 'align="right" ') + "</div>\n<p>"
+            + shared(MAPS, "list-end", img("tracklist-end", f"{ROW_PC}%", "", 'align="right" ')) + "</div>\n<p>"
             + tape_label + "<br>\n"
-            + moving("song", f"{TAPE_PC}%", "Now playing", 'align="top" ') + "<br>\n"
+            + moving("song", SHEET, f"{TAPE_PC}%", "Now playing", 'align="top" ') + "<br>\n"
             + img("bar", f"{TAPE_PC}%", "", 'align="top" ') + "<br>\n"
             + img("deck-left", side, "", 'align="top" ') + key("prev", -1, "Previous track")
             + key("next", 1, "Next track") + img("deck-right", side, "", 'align="top" ') + "</p>\n"
             + "".join(f"<p>{img(name, W, alt)}</p>\n" for name, alt in STILL)
-            + moving("diagram", W, "How each project works, in turn", 'align="left" '))
+            + moving("diagram", MAPS, W, "How each project works, in turn", 'align="left" '))
 
 
 TINY = 45
