@@ -198,7 +198,8 @@ def tape_slice(cut, body, label="", css=""):
 
 
 def label(d):
-    """The paper label and the reels. A reel looks the same every 60 degrees."""
+    """The paper label and the reels. A reel looks the same every 60 degrees. It moves five times a second, as does
+    the progress bar: every step makes the browser repaint, and 60 a second made slower computers lag."""
     o = [SHELL, '<clipPath id="l"><rect x="29" y="25" width="358" height="142" rx="7"/></clipPath>'
          f'<g clip-path="url(#l)"><rect x="29" y="25" width="358" height="142" fill="{CREAM}"/>'
          f'<rect x="29" y="25" width="358" height="25" fill="{BLUE}"/></g>',
@@ -212,14 +213,14 @@ def label(d):
         o.append(f'<circle cx="{cx}" cy="137.5" r="{r}" fill="#3b2620"/><g transform="translate({cx} 137.5)">'
                  f'<g class="reel" fill="{CREAM}"><circle r="4.6"/>{teeth}</g></g>')
     return tape_slice(LABEL, "".join(o), f"{NAME}, selected projects",
-                      "@keyframes r{to{transform:rotate(60deg)}}.reel{animation:r .84s linear infinite}")
+                      "@keyframes r{to{transform:rotate(60deg)}}.reel{animation:r 3s steps(15) infinite}")
 
 
 def progress():
     return tape_slice(BAR, SHELL + '<rect x="39" y="229" width="338" height="4" rx="2" fill="#3a3d4d"/>'
                       f'<rect class="prog" x="39" y="229" width="338" height="4" rx="2" fill="{BLUE}"/>', "",
                       "@keyframes p{from{transform:scaleX(0)}}.prog{transform-box:fill-box;transform-origin:left;"
-                      f"animation:p {SLOT}s linear infinite}}")
+                      f"animation:p {SLOT}s steps({SLOT * 5}) infinite}}")
 
 
 def songs(d):
@@ -574,6 +575,10 @@ def panel(d, k):
 
 
 TINY = 45
+# Chrome pauses pictures that arrive before the page is first painted (often, when they are cached), and only restarts
+# them when something moves them. GitHub draws formulas late, with a script. This one is blank and sits in the shrunk
+# heading of each track; drawing it moves everything below by a hair (0.02 pixels), which is enough.
+WAKE = "$\\rule{0pt}{2em}$"
 
 
 def player(d):
@@ -585,7 +590,7 @@ def player(d):
     triangles that come with <details> to a third of a pixel."""
     deck = ""
     for k in range(len(d["deck"])):
-        one = f'<details name="side-{max(k, 1)}"{"" if k else " open"}><summary></summary>\n{panel(d, k)}\n</details>'
+        one = f'<details name="side-{max(k, 1)}"{"" if k else " open"}><summary>{WAKE}</summary>\n{panel(d, k)}\n</details>'
         deck = one if not k else (f'<details name="side-{k}" open><summary></summary>\n{deck}\n</details>' if k > 1 else deck) + "\n" + one
     return "<div>" + "<samp>" * TINY + "\n" + deck + "\n" + "</samp>" * TINY + "</div>"
 
