@@ -142,14 +142,25 @@ def title(s, x=LEFT, y=36):
     return t(x, y, s, 14, TEXT, 600)
 
 
+MAP_H = 452  # the diagram card
+
+
+def card_body(name, h=MAP_H):
+    return f'<rect x=".5" y=".5" width="{W - 1}" height="{h - 1}" rx="12" fill="{PANEL}" stroke="{EDGE}"/>' + title(name)
+
+
 def card(h, name, label, body, css=""):
-    return svg(h, label, f'<rect x=".5" y=".5" width="{W - 1}" height="{h - 1}" rx="12" fill="{PANEL}" stroke="{EDGE}"/>'
-               + title(name) + body, css)
+    return svg(h, label, card_body(name, h) + body, css)
+
+
+def turn(j, shift, n):
+    """The class of track j in a picture that runs `shift` tracks ahead of the clock."""
+    return f"k k{(j - shift) % n}"
 
 
 # ── CARDS ────────────────────────────────────────────────────────────────────
 def slot_css(n):
-    """Shows item i of n for SLOT seconds in turn. Every image uses this same clock."""
+    """Class k0 shows for the first SLOT seconds, k1 for the next ones, and so on, forever."""
     if n < 2:
         return ".k0{opacity:1}"
     share = 100 / n
@@ -159,9 +170,15 @@ def slot_css(n):
     return css + "".join(f".k{i}{{animation-delay:{-((n - i) % n) * SLOT}s}}" for i in range(n))
 
 
-SHELL = ('<rect width="416" height="270" rx="16" fill="#1d1f29"/>'
-         '<rect x="7" y="7" width="402" height="256" rx="11" fill="#21232e" stroke="#3a3d4d"/>')
-TAPE_H = 237  # the cassette is cut here; the strip below holds the round buttons
+# The cassette is cut into slices, top to bottom: (first line, height). What changes with the track sits in the
+# shared film strip; the reels and the progress bar move all the time, and redrawing the film for them would be slow.
+# The slices are 156, 48, 8 and 28 pixels high at GitHub's full README width: whole pixels leave no lines between
+# them, also on screens at 125% or 150%.
+PX = 416 / (846 * .44)
+LABEL, SONG, BAR, KEYS = [(round(a * PX, 2), round(h * PX, 2)) for a, h in ((0, 156), (156, 48), (204, 8), (212, 28))]
+TAPE_H = round(240 * PX, 2)
+SHELL = (f'<rect width="416" height="{TAPE_H}" rx="16" fill="#1d1f29"/>'
+         f'<rect x="7" y="7" width="402" height="{TAPE_H - 14:.2f}" rx="11" fill="#21232e" stroke="#3a3d4d"/>')
 STRIP = {"deck-left": (0, 160), "prev": (160, 48), "next": (208, 48), "deck-right": (256, 160)}  # x, width
 
 
@@ -173,85 +190,117 @@ def strip(kind):
     icons = ('<g fill="#f0f6fc"><path d="M188 245v9l-6.5-4.5zM179.5 245h1.8v9h-1.8z"/>'
              '<path d="M228 245v9l6.5-4.5zM234.7 245h1.8v9h-1.8z"/></g>')
     label = {"prev": "Previous track", "next": "Next track"}.get(kind, "")
-    return svg(270 - TAPE_H, label, SHELL + dots + keys + icons, "", w, x, TAPE_H)
+    return svg(KEYS[1], label, SHELL + dots + keys + icons, "", w, x, KEYS[0])
 
 
-def cassette(d, only=None):
-    """Plays every track in turn, or stays on one of them after previous / next."""
-    deck = d["deck"]
-    o = [SHELL,
-         f'<clipPath id="l"><rect x="29" y="25" width="358" height="145" rx="7"/></clipPath>'
-         f'<g clip-path="url(#l)"><rect x="29" y="25" width="358" height="145" fill="{CREAM}"/>'
+def tape_slice(cut, body, label="", css=""):
+    return svg(cut[1], label, body, css, 416, 0, cut[0])
+
+
+def label(d):
+    """The paper label and the reels. A reel looks the same every 60 degrees."""
+    o = [SHELL, '<clipPath id="l"><rect x="29" y="25" width="358" height="142" rx="7"/></clipPath>'
+         f'<g clip-path="url(#l)"><rect x="29" y="25" width="358" height="142" fill="{CREAM}"/>'
          f'<rect x="29" y="25" width="358" height="25" fill="{BLUE}"/></g>',
+         t(45, 42, "SIDE A · MIXTAPE", 11.5, "#fff", 700, "m", sp=1),
          t(45, 81, NAME, 23, INK, 800), t(45, 104, f'Selected projects, {date.today().year}', 14, SOFT),
          avatar(346, 82, 26, "#fff", 3, d["avatar"], "a"),
-         '<rect x="87" y="116" width="243" height="45" rx="22.5" fill="#14151b"/>'
-         '<path d="M116 155 L300 156" stroke="#3b2620" stroke-width="2.5"/>']
+         '<rect x="87" y="115" width="243" height="45" rx="22.5" fill="#14151b"/>'
+         '<path d="M116 154 L300 155" stroke="#3b2620" stroke-width="2.5"/>']
     for cx, r in ((116, 14), (300, 18)):  # the take-up reel holds more tape
-        teeth = "".join(f'<rect x="-1.6" y="-9" width="3.2" height="6" rx="1" transform="rotate({a})"/>'
-                        for a in range(0, 360, 60))
-        o.append(f'<circle cx="{cx}" cy="138.5" r="{r}" fill="#3b2620"/><g transform="translate({cx} 138.5)">'
+        teeth = "".join(f'<rect x="-1.6" y="-9" width="3.2" height="6" rx="1" transform="rotate({a})"/>' for a in range(0, 360, 60))
+        o.append(f'<circle cx="{cx}" cy="137.5" r="{r}" fill="#3b2620"/><g transform="translate({cx} 137.5)">'
                  f'<g class="reel" fill="{CREAM}"><circle r="4.6"/>{teeth}</g></g>')
-    o += [f'<path d="M39 189 l8 4.5 -8 4.5z" fill="{ACCENT}"/>', t(55, 198, "NOW PLAYING", 11, ACCENT, 400, "m", sp=1),
-          '<rect x="39" y="229" width="338" height="4" rx="2" fill="#3a3d4d"/>',
-          f'<rect class="prog" x="39" y="229" width="338" height="4" rx="2" fill="{BLUE}"/>']
-    for i, r in enumerate(deck):
-        if only not in (None, i):
-            continue
+    return tape_slice(LABEL, "".join(o), f"{NAME}, selected projects",
+                      "@keyframes r{to{transform:rotate(60deg)}}.reel{animation:r .84s linear infinite}")
+
+
+def progress():
+    return tape_slice(BAR, SHELL + '<rect x="39" y="229" width="338" height="4" rx="2" fill="#3a3d4d"/>'
+                      f'<rect class="prog" x="39" y="229" width="338" height="4" rx="2" fill="{BLUE}"/>', "",
+                      "@keyframes p{from{transform:scaleX(0)}}.prog{transform-box:fill-box;transform-origin:left;"
+                      f"animation:p {SLOT}s linear infinite}}")
+
+
+def songs(d):
+    """The part of the cassette that names the track, once per track."""
+    out = []
+    for i, r in enumerate(d["deck"]):
         lang = r["lang"] if r["lang"] in LANG else d["langs"][0][0]
-        o.append(f'<g class="{"" if only == i else f"k k{i}"}"><path transform="translate(43 30.5) scale(.6)" fill="#fff" d="{ICONS[LANG[lang][0]]}"/>'
-                 + t(64, 42, f"SIDE A · {lang.upper()}", 11.5, "#fff", 700, "m", sp=1)
-                 + t(39, 219, fit(r["name"], 30), 15, "#fff", 700)
-                 + t(377, 219, f"{i + 1:02d}/{len(deck):02d}", 11, "#9aa0ac", 400, "m", "end") + "</g>")
-    if only is not None:
-        o.append(t(377, 198, "CLICK TAPE TO PLAY ALL", 9, "#9aa0ac", 400, "m", "end", .5))
-    css = ("@keyframes r{to{transform:rotate(360deg)}}.reel{animation:r 5s linear infinite}"
-           "@keyframes p{from{transform:scaleX(0)}}.prog{transform-box:fill-box;transform-origin:left;"
-           f"animation:p {SLOT}s linear infinite}}") + slot_css(len(deck))
-    return svg(TAPE_H, "Cassette playing " + ", ".join(r["name"] for r in deck), "".join(o), css, 416)
+        # the icon sits left of the language name; a monospaced letter is about 6.6 wide at this size
+        out.append(f'<path transform="translate({377 - 6.6 * len(lang) - 20:.1f} 187) scale(.55)" fill="#9aa0ac" d="{ICONS[LANG[lang][0]]}"/>'
+                   + t(377, 198, lang, 11, "#9aa0ac", 400, "m", "end")
+                   + t(39, 219, fit(r["name"], 30), 15, "#fff", 700)
+                   + t(377, 219, f"{i + 1:02d}/{len(d['deck']):02d}", 11, "#9aa0ac", 400, "m", "end"))
+    return out
+
+
+NOW = SHELL + f'<path d="M39 189 l8 4.5 -8 4.5z" fill="{ACCENT}"/>' + t(55, 198, "NOW PLAYING", 11, ACCENT, 400, "m", sp=1)
+
+
+def song(d, shift):
+    n = len(d["deck"])
+    return tape_slice(SONG, NOW + "".join(f'<g class="{turn(j, shift, n)}">{x}</g>' for j, x in enumerate(songs(d))),
+                      "Now playing: " + ", ".join(r["name"] for r in d["deck"]), slot_css(n))
 
 
 # Widths in README.md, in percent. A row plus the cassette fit side by side, but two rows never do, at any
 # screen size (GitHub adds 20px beside each row). That is what keeps the rows in one column.
 TAPE_PC, ROW_PC = 44, 48.5
 ROW_W, ROW_H, HEAD_H = 448, 27, 38
-PANEL_H = 264  # as tall as the cassette beside it
+PANEL_H = 262  # as tall as the cassette beside it
 
 
-def slice_(h, body, label, css="", corners=""):
+def slice_(h, body="", corners=""):
     """One strip of the tracklist panel. Strips stack without gaps, and each is its own link."""
     r, a, b = 13, .5, ROW_W - .5
     path = {"top": f"M{a} {h}V{r}a{r} {r} 0 0 1 {r} -{r - .5}H{b - r}a{r} {r} 0 0 1 {r} {r - .5}V{h}",
             "bottom": f"M{a} 0V{h - r}a{r} {r} 0 0 0 {r} {r - .5}H{b - r}a{r} {r} 0 0 0 {r} -{r - .5}V0",
             "": f"M{a} 0V{h}M{b} 0V{h}"}[corners]
     back = f'<path d="M1 0H{ROW_W - 1}V{h}H1z" fill="{PANEL}"/>' if not corners else ""
-    return svg(h, label, back + f'<path d="{path}" fill="{PANEL if corners else "none"}" stroke="{EDGE}"/>' + body, css, ROW_W)
+    return back + f'<path d="{path}" fill="{PANEL if corners else "none"}" stroke="{EDGE}"/>' + body
 
 
-def track_row(d, i, lit=None):
-    """A tracklist row: plain, "on" (highlighted), or "auto" (highlighted while its track plays)."""
-    r = d["deck"][i]
-
+def track_row(r, i):
+    """A tracklist row, and the highlight that covers it while its track plays."""
     def words(name, side):
         return t(52, 18.5, fit(r["name"], 28), 14.5, name, 600) + t(ROW_W - 22, 18.5, r["lang"] or "", 12, side, 400, "s", "end")
 
-    body = t(22, 18.5, f"{i + 1:02d}", 11, MUTE, 400, "m") + words(TEXT, MUTE)
-    if lit:
-        body += (f'<g class="{f"k k{i}" if lit == "auto" else ""}"><rect x="10" y="1" width="{ROW_W - 20}" height="{ROW_H - 2}" rx="6" fill="#182c3d"/>'
-                 f'<path d="M23 9l8 4.5-8 4.5z" fill="{ACCENT}"/>' + words("#fff", ACCENT) + "</g>")
-    return slice_(ROW_H, body, f'{r["name"]}, {r["lang"] or "no code yet"}', slot_css(len(d["deck"])) if lit == "auto" else "")
+    return (slice_(ROW_H, t(22, 18.5, f"{i + 1:02d}", 11, MUTE, 400, "m") + words(TEXT, MUTE)),
+            f'<rect x="10" y="1" width="{ROW_W - 20}" height="{ROW_H - 2}" rx="6" fill="#182c3d"/>'
+            f'<path d="M23 9l8 4.5-8 4.5z" fill="{ACCENT}"/>' + words("#fff", ACCENT))
 
 
-def sheet(parts):
-    """All moving parts in one file, each with a <view>. Browsers run one clock per file, so the cassette,
-    the highlighted row and the diagram can never disagree. Safari shapes every part like the outer viewBox, so that
-    one has the shape of a row, the only part Safari takes from here."""
-    y, body = 0, []
-    for name, part in parts.items():
-        w, h = map(float, re.match(r'<svg[^>]* width="([\d.]+)" height="([\d.]+)"', part).groups())
-        body.append(f'<view id="{name}" viewBox="0 {y} {w:g} {h:g}"/>' + part.replace("<svg ", f'<svg x="0" y="{y}" ', 1))
-        y += int(h) + 8
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {ROW_W} {ROW_H}">{"".join(body)}</svg>'
+def sheet(d):
+    """Every moving part in one file, because browsers run one clock per file: the cassette, the highlighted row and
+    the diagram can never disagree. It is a film strip with one frame per track, which jumps up by a frame when the
+    next track starts. Every shift looks at the strip through its own window (a <view>), one frame further down, so
+    previous / next only switch to another window and everything keeps playing. One moving strip is also far lighter
+    than fading each part. Safari shapes every part like the outer viewBox, so that one has the shape of a row, the
+    only part Safari takes from here."""
+    n = len(d["deck"])
+    names = songs(d)
+    rows = [track_row(r, j) for j, r in enumerate(d["deck"])]
+    row_y = [j * (ROW_H + 8) for j in range(n)]
+    pitch, at_rows, at_map = MAP_H + 8, 416 + 8, 416 + ROW_W + 16
+
+    def put(x, y, inner):
+        return f'<g transform="translate({x} {y})">{inner}</g>'
+
+    still = NOW + "".join(put(at_rows, y, plain) for y, (plain, _) in zip(row_y, rows)) + put(at_map, 0, card_body(""))
+    defs = [f'<g id="b">{still}</g>'] + [
+        f'<g id="f{j}"><use href="#b"/>{names[j]}{put(at_rows, row_y[j], rows[j][1])}{put(at_map, 0, slide(d, j))}</g>' for j in range(n)]
+    strip_ = "".join(f'<use href="#f{f % n}" y="{f * pitch}"/>' for f in range(2 * n - 1))
+    views = ""
+    for k in range(n):
+        for name, x, y, w, h in [("song", 0, SONG[0], 416, SONG[1]), ("diagram", at_map, 0, W, MAP_H)] + [
+                (f"row-{j + 1:02d}", at_rows, y, ROW_W, ROW_H) for j, y in enumerate(row_y)]:
+            views += f'<view id="{name}-{k + 1:02d}" viewBox="{x} {y + k * pitch} {w} {h}"/>'
+    css = (f"@keyframes f{{to{{transform:translateY({-n * pitch}px)}}}}.film{{animation:f {n * SLOT}s steps({n}) infinite}}" if n > 1 else "")
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
+            f'viewBox="0 0 {ROW_W} {ROW_H}"><style>.s{{font-family:{SANS}}}.m{{font-family:{MONO}}}{css}'
+            f'@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style><defs>{ARROW}{"".join(defs)}</defs>{views}'
+            f'<g class="film">{strip_}</g></svg>')
 
 
 def wave(d):
@@ -399,15 +448,14 @@ def slide(d, i):
             + draw(**(DIAGRAMS.get(r["name"]) or auto_diagram(r))))
 
 
-def diagram(d, only=None):
-    """All projects in turn, or one of them standing still after previous / next."""
+ARROW = ('<defs><marker id="h" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">'
+         f'<path d="M0 0L8 4L0 8z" fill="{WIRE}"/></marker></defs>')
+
+
+def diagram(d, shift):
     n = len(d["deck"])
-    arrow = ('<defs><marker id="h" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">'
-             f'<path d="M0 0L8 4L0 8z" fill="{WIRE}"/></marker></defs>')
-    if only is not None:
-        return card(452, "", f'How {d["deck"][only]["name"]} works', arrow + slide(d, only))
-    body = "".join(f'<g class="k k{i}">{slide(d, i)}</g>' for i in range(n))
-    return card(452, "", "How each project works: " + ", ".join(r["name"] for r in d["deck"]), arrow + body, slot_css(n))
+    return card(MAP_H, "", "How each project works: " + ", ".join(r["name"] for r in d["deck"]),
+                ARROW + "".join(f'<g class="{turn(j, shift, n)}">{slide(d, j)}</g>' for j in range(n)), slot_css(n))
 
 
 # ── DATA ─────────────────────────────────────────────────────────────────────
@@ -472,22 +520,18 @@ def fetch():
 def build(d):
     """Returns {file name: content} for every generated image."""
     n = len(d["deck"])
-    files = {"cassette": cassette(d), "tracklist": slice_(HEAD_H, title("Projects", 22, 26), "Projects", corners="top"),
-             "tracklist-end": slice_(PANEL_H - HEAD_H - ROW_H * n, "", "", corners="bottom"), "diagram": diagram(d)}
-    files.update(gap=svg(1, "", "", "", 1000), room=svg(60, "", "", "", 1))  # invisible spacers
+    end = PANEL_H - HEAD_H - ROW_H * n
+    files = {"player": sheet(d), "tracklist": svg(HEAD_H, "Projects", slice_(HEAD_H, title("Projects", 22, 26), "top"), "", ROW_W),
+             "label": label(d), "bar": progress(), "tracklist-end": svg(end, "", slice_(end, "", "bottom"), "", ROW_W)}
     files.update({kind: strip(kind) for kind in STRIP})
-    rows = {f"track-{i + 1:02d}": track_row(d, i) for i in range(n)}
-    playing = {f"track-{i + 1:02d}": track_row(d, i, "auto") for i in range(n)}
-    files["mixtape"] = sheet({**{k: files[k] for k in ("cassette", "diagram")}, **playing})
-    files.update(rows)
     files.update({"wave": wave(d), "experience": experience(d), "contributions": contributions(d), "languages": languages(d)})
-    for i in range(n):
-        files.update({f"track-{i + 1:02d}-on": track_row(d, i, "on"), f"cassette-{i + 1:02d}": cassette(d, i), f"diagram-{i + 1:02d}": diagram(d, i)})
+    for k in range(n):
+        files.update({f"song-{k + 1:02d}": song(d, k), f"diagram-{k + 1:02d}": diagram(d, k)})
     return {f"{k}.svg": v for k, v in files.items()}
 
 
 # The shared file. Its address must be identical everywhere, or the browser starts a second clock for it.
-SHEET = f"https://raw.githubusercontent.com/{USER}/{USER}/main/assets/mixtape.svg"
+SHEET = f"https://raw.githubusercontent.com/{USER}/{USER}/main/assets/player.svg"
 # Only Chromium knows this query, and only Chromium shapes unequal parts of one file correctly. Other browsers get
 # the separate cassette and diagram. Never put <picture> inside a link: GitHub moves the image out of the link.
 CHROMIUM = "(device-posture)"
@@ -496,63 +540,54 @@ STILL = [("wave", "Equalizer: 52 weeks of contributions"),
          ("contributions", "Contribution calendar for the last year"), ("languages", "Most used languages across my repositories")]
 
 
-def panel(d, i=None):
-    """The whole mixtape, playing every track (i is None) or holding track i. No blank lines: Markdown would end the HTML."""
+def panel(d, k):
+    """The whole mixtape, running k tracks ahead of the clock. No blank lines: Markdown would end the HTML."""
     n = len(d["deck"])
-    held = "" if i is None else f"-{i + 1:02d}"
 
     def img(name, width, alt="", more="", src=""):
         return f'<img {more}width="{width}" src="{src or f"assets/{name}.svg"}" alt="{escape(alt, quote=True)}">'
 
-    def moving(name, link, *args):
-        """The cassette or the diagram: in turn with everything else, or a linked still for the held track."""
-        if i is None:
-            return f'<picture><source media="{CHROMIUM}" srcset="{SHEET}#{name}">{img(name, *args)}</picture>'
-        return f'<a href="{link}">{img(name + held, *args)}</a>'
-
-    def go(target, inner):
-        return f'<a href="#user-content-{target}">{inner}</a>'
+    def moving(name, *args):
+        name += f"-{k + 1:02d}"
+        return f'<picture><source media="{CHROMIUM}" srcset="{SHEET}#{name}">{img(name, *args)}</picture>'
 
     def key(name, step, alt):
-        return go(f"track-{((i or 0) + step) % n + 1:02d}", img(name, f"{TAPE_PC * STRIP[name][1] / 416:.4f}%", alt, 'align="top" '))
+        return (f'<a href="#user-content-track-{(k + step) % n + 1:02d}">'
+                + img(name, f"{TAPE_PC * STRIP[name][1] / 416:.4f}%", alt, 'align="top" ') + "</a>")
 
     side = f"{TAPE_PC * 160 / 416:.4f}%"
     rows = "".join(f'<a href="https://github.com/{r["full"]}">'
-                   + img(f"track-{j + 1:02d}" + ("-on" if j == i else ""), f"{ROW_PC}%", f"{j + 1:02d} {r['name']}", 'align="right" ',
-                         f"{SHEET}#track-{j + 1:02d}" if i is None else "")
+                   + img("", f"{ROW_PC}%", f"{j + 1:02d} {r['name']}", 'align="right" ', f"{SHEET}#row-{j + 1:02d}-{k + 1:02d}")
                    + "</a>" for j, r in enumerate(d["deck"]))
     # No spaces between the pieces of the cassette, so its round buttons can be links. The rows get a <div> of their
-    # own without line breaks, or Safari pushes the cassette below them.
-    tape = (moving("cassette", f"https://github.com/{USER}", f"{TAPE_PC}%", "Cassette: now playing", 'align="top" ') + "<br>\n"
+    # own without line breaks, or Safari pushes the cassette below them. The diagram floats (align), so the closed
+    # tracks that follow it take no space.
+    return (f'<div id="track-{k + 1:02d}">' + img("tracklist", f"{ROW_PC}%", "Projects", 'align="right" ') + rows
+            + img("tracklist-end", f"{ROW_PC}%", "", 'align="right" ') + "</div>\n<p>"
+            + img("label", f"{TAPE_PC}%", "Cassette", 'align="top" ') + "<br>\n"
+            + moving("song", f"{TAPE_PC}%", "Now playing", 'align="top" ') + "<br>\n"
+            + img("bar", f"{TAPE_PC}%", "", 'align="top" ') + "<br>\n"
             + img("deck-left", side, "", 'align="top" ') + key("prev", -1, "Previous track")
-            + key("next", 1, "Next track") + img("deck-right", side, "", 'align="top" '))
-    more = "" if i is None else f"https://github.com/{d['deck'][i]['full']}"
-    how = "How each project works, in turn" if i is None else f"How {d['deck'][i]['name']} works"
-    # following previous / next scrolls to the id; the space below it is what GitHub's sticky bar covers
-    start = "" if i is None else f'<div id="track{held}"><img width="1" src="assets/room.svg" alt=""></div>\n'
-    return (start + '<div>' + img("tracklist", f"{ROW_PC}%", "Projects", 'align="right" ') + rows
-            + img("tracklist-end", f"{ROW_PC}%", "", 'align="right" ') + "</div>\n<p>" + tape + "</p>\n"
-            + "".join(f"<p>{img(name, W, alt)}</p>\n" for name, alt in STILL) + f'<p>{moving("diagram", more, W, how)}</p>')
+            + key("next", 1, "Next track") + img("deck-right", side, "", 'align="top" ') + "</p>\n"
+            + "".join(f"<p>{img(name, W, alt)}</p>\n" for name, alt in STILL)
+            + moving("diagram", W, "How each project works, in turn", 'align="left" '))
 
 
-def wrap(tags, inner):
-    return "".join(f"<{t}>" for t in tags) + inner + "".join(f"</{t}>" for t in reversed(tags))
+TINY = 45
 
 
 def player(d):
-    """Previous / next without JavaScript. Every track is a closed <details>; following a link to something inside one
-    opens it and closes the others that share its name.
+    """Previous / next without JavaScript. Every shift is a <details>; following a link to something inside one opens
+    it and closes the one that shares its name.
 
-    The rest hides the triangles that come with <details>. The first one is centred over the cassette, which is lifted
-    a little (sup) to cover it. The tracks sit in nested <code> tags, each 85% of the
-    last, which leaves text a third of a pixel high; many more would slow browsers down. GitHub drops <br> in there,
-    but keeps line breaks."""
-    small = ["sup", "sub", "sub", "sup"]  # GitHub allows two of each
-    tracks = "\n".join(f'<details name="track"><summary></summary>\n{panel(d, i)}\n</details>' for i in range(len(d["deck"])))
-    auto = ('<details name="deck" open><summary><img align="top" width="60%" src="assets/gap.svg" alt=""></summary>\n<div align="left">'
-            + wrap(["sup", "sup"], "\n" + panel(d) + "\n") + "</div>\n</details>")
-    held = '<details name="deck"><summary></summary>\n' + wrap(["code"] * 18, "\n" + tracks + "\n") + "\n</details>"
-    return f'<div align="center">{wrap(small[:2], auto)}</div>\n<div>{wrap(small, held)}</div>'
+    GitHub leaves 16px below each <details>, open or closed. So they are nested in pairs, (((1 2) 3) 4) and so on:
+    whichever is open, at most one closed one is above it. The nested <samp> tags, each 85% of the last, shrink the
+    triangles that come with <details> to a third of a pixel."""
+    deck = ""
+    for k in range(len(d["deck"])):
+        one = f'<details name="side-{max(k, 1)}"{"" if k else " open"}><summary></summary>\n{panel(d, k)}\n</details>'
+        deck = one if not k else (f'<details name="side-{k}" open><summary></summary>\n{deck}\n</details>' if k > 1 else deck) + "\n" + one
+    return "<div>" + "<samp>" * TINY + "\n" + deck + "\n" + "</samp>" * TINY + "</div>"
 
 
 def readme(text, d):
